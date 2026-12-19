@@ -16,7 +16,7 @@ No background in maths, machine learning or trading is needed to follow the expl
 
 ---
 
-## The problem, in plain English
+## The problem
 
 Imagine a junior analyst who suggests trades: "buy this", "sell that". Their ideas are right only a little more than half the time. A senior reviewer then looks at each suggestion and approves only the ones they feel confident about.
 
