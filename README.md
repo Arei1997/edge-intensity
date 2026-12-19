@@ -2,6 +2,8 @@
 
 **When does filtering trading signals make a strategy better, and how picky should the filter be?**
 
+*By Arei Mohammed*
+
 [![Lean proofs](https://github.com/Arei1997/edge-intensity/actions/workflows/lean.yml/badge.svg)](https://github.com/Arei1997/edge-intensity/actions/workflows/lean.yml)
 
 This project answers that question three ways:
@@ -72,7 +74,7 @@ A normal maths proof is checked by people, and people miss mistakes. [Lean](http
 | Folder | What it contains |
 |---|---|
 | [`docs/`](docs/) | Plain-English explanations. **Start here.** |
-| [`paper/`](paper/) | The full research paper (PDF and LaTeX source), with every derivation. |
+| [`paper/`](paper/) | The full research paper (PDF and LaTeX source), with every derivation and a nomenclature that defines every symbol. |
 | [`formal/`](formal/) | The Lean proofs. |
 | [`empirical/`](empirical/) | Python code for the real-data study, and its results. |
 | [`verification/`](verification/) | Simulation and symbolic-algebra checks of every formula in the paper. |
@@ -116,6 +118,8 @@ cd paper && tectonic meta_labeling_sharpe.tex
 This is a research project about *measuring* trading strategies. Nothing here recommends buying or selling anything. The strategies tested are deliberately simple and are not shown to be profitable.
 
 ## Credits
+
+Research, code, proofs and writing by Arei Mohammed.
 
 The meta-labelling method, the triple-barrier labels and the binomial Sharpe-ratio formula come from M. López de Prado, *Advances in Financial Machine Learning* (Wiley, 2018). The Lean proofs use [Mathlib](https://github.com/leanprover-community/mathlib4). Market data comes from Yahoo Finance and is not redistributed here.
 

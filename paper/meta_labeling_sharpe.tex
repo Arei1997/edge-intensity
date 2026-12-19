@@ -5,6 +5,8 @@
 \usepackage{bm}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
 \usepackage{enumitem}
 \usepackage[section]{placeins}
 \usepackage{pgfplots}
@@ -47,7 +49,7 @@
 
 \title{The Sharpe Ratio of Meta-Labelled Strategies:\\[2pt]
 Exact Formulae, the Cost of Bet-Count Risk,\\[2pt] and the Sharpe-Optimal Threshold}
-\author{Arei1997\\[2pt]\small Independent researcher\\\small\url{https://github.com/Arei1997/edge-intensity}}
+\author{Arei Mohammed\\[2pt]\small Independent researcher\\\small\url{https://github.com/Arei1997/edge-intensity}}
 \date{December 2026}
 
 \setlength{\emergencystretch}{2em}
@@ -62,6 +64,172 @@ Meta-labelling separates the decision of \emph{which side} to bet on (a primary 
 \noindent\textbf{JEL:} C44, C58, G11, G17. \quad \textbf{MSC 2020:} 91G10, 62P05, 62C05, 90C32.
 
 \tableofcontents
+\newpage
+
+%=====================================================================================
+\section*{Nomenclature}\addcontentsline{toc}{section}{Nomenclature}\label{sec:nomenclature}
+%=====================================================================================
+
+Symbols are grouped by the part of the paper where they are introduced; the last column gives the place of definition. A few letters are reused inside a single proof or remark with a meaning that does not leave it; those are collected under \emph{Symbols used only locally}. Hats ($\hat{\ }$) denote sample estimates of the corresponding population quantity.
+
+\newcommand{\nomgroup}[1]{\multicolumn{3}{@{}l}{\rule{0pt}{3ex}\textbf{#1}}\\[2pt]}
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{8.9cm}>{\raggedright\arraybackslash}p{2.7cm}@{}}
+\toprule
+Symbol & Meaning & Defined in\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Defined in\\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r@{}}{\footnotesize continued on next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+\nomgroup{General notation}
+$(\Omega,\mathcal F,\Prob)$ & Probability space on which every random variable is defined & \cref{sec:model}\\
+$\E[\cdot]$, $\Var(\cdot)$ & Expectation and variance & \\
+$\Cov(\cdot,\cdot)$, $\operatorname{Corr}(\cdot,\cdot)$ & Covariance and correlation & \\
+$\1\{\cdot\}$ & Indicator function: $1$ if the event in braces occurs, $0$ otherwise & \\
+$\sgn(x)$ & Sign of $x$: $+1$, $0$ or $-1$ & \\
+$\R$, $\N_0$ & Real numbers; non-negative integers $\{0,1,2,\dots\}$ & \\
+$\mathcal N(m,s^2)$ & Normal distribution with mean $m$ and variance $s^2$ & \\
+$\dto$ & Convergence in distribution & \cref{thm:delta}\\
+$z_{1-a}$ & $(1-a)$-quantile of the standard normal distribution & \cref{cor:paired}\\
+$\mathrm{Bin}(n,q)$, $\mathrm{Unif}(0,1)$, $\mathrm{Beta}(a,b)$ & Binomial, uniform and beta distributions & \\
+i.i.d. & Independent and identically distributed & \\
+\nomgroup{Signals, payoffs and arrivals (\cref{sec:model})}
+$i$ & Index of a primary signal & \cref{ass:iid}\\
+$N$ & Number of primary signals in one year (random) & \cref{ass:arrivals}\\
+$n$ & Number of signals per year when the count is fixed, $N\equiv n$ & \cref{ass:arrivals}\\
+$\nu=\E[N]$ & Expected number of primary signals per year & \cref{ass:arrivals}\\
+$\omega=\Var(N)$ & Variance of the annual signal count & \cref{ass:arrivals}\\
+$\zeta=\omega/\nu$ & Dispersion index of the count: $0$ for a fixed count, $1$ for Poisson & \cref{ass:arrivals}\\
+$Y$, $Y_i$ & Outcome of a primary signal: $1$ if the trade would win, $0$ if it would lose & \cref{ass:iid}\\
+$Z$, $Z_i$ & Information available to the meta model before the bet (its features) & \cref{ass:iid}\\
+$(\mathcal Z,\mathcal G)$ & Measurable space in which $Z$ takes values & \cref{ass:iid}\\
+$U$, $U_i$ & Uniform random number, independent of $(Y,Z)$, used to randomise decisions & \cref{ass:iid}\\
+$p=\Prob(Y=1)$ & Precision of the primary model: its win rate when every signal is traded & \cref{ass:iid}\\
+$\pip$, $\pim$ & Payoff of a traded winner ($\pip>0$) and of a traded loser ($\pim<0$) & \cref{ass:payoff}\\
+$\pi$ & Common payoff size in the symmetric case $\pip=-\pim=\pi$ & \cref{ass:payoff}\\
+$X$, $X_i$ & Payoff of a signal if it is traded: $\pip$ or $\pim$ & \cref{ass:payoff}\\
+\nomgroup{Policies and the operating point (\cref{sec:model})}
+$\delta$ & Filtering policy: maps meta-information $z$ to the probability $\delta(z)\in[0,1]$ of trading & \cref{def:policy}\\
+$D$, $D_i$ & Trade decision, $D_i=\1\{U_i\le\delta(Z_i)\}$: $1$ if signal $i$ is traded & \cref{def:policy}\\
+$\alpha$ & True-positive rate $\Prob(D=1\mid Y=1)$: fraction of winners traded & \cref{def:op}\\
+$\beta$ & False-positive rate $\Prob(D=1\mid Y=0)$: fraction of losers traded & \cref{def:op}\\
+$A=p\alpha$ & Probability that a signal is a traded winner & \cref{def:op}\\
+$B=(1-p)\beta$ & Probability that a signal is a traded loser & \cref{def:op}\\
+$q=A+B$ & Participation rate: probability that a signal is traded & \cref{def:op}\\
+$p'=A/q$ & Filtered precision: win rate among traded signals & \cref{def:op}\\
+$\eta=A-B$ & Net edge per signal (symmetric payoffs): traded winners minus traded losers & \cref{lem:moments}\\
+$W=\Prob(Y=1,D=0)$ & Probability that a signal is a skipped winner (false negative) & \cref{cor:paired}\\
+\nomgroup{Profit, moments and the Sharpe ratio (\cref{sec:model,sec:exact})}
+$R$, $R_i=D_iX_i$ & Profit from one primary signal; $0$ if the signal is skipped & \eqref{eq:RS}\\
+$S=\sum_{i=1}^{N}R_i$ & Profit over one year & \eqref{eq:RS}\\
+$\mu=\E[R]$ & Expected profit per primary signal & \cref{def:sharpe}\\
+$m_2=\E[R^2]$ & Second moment (mean squared profit) per primary signal & \cref{def:sharpe}\\
+$\Var(R)=m_2-\mu^2$ & Variance of the profit per primary signal & \cref{lem:moments}\\
+$\kappa=\mu^2/m_2$ & \emph{Edge intensity}. The Sharpe ratio depends on the filter only through $\kappa$ & \cref{def:sharpe}\\
+$\theta=\E[S]/\sqrt{\Var(S)}$ & Sharpe ratio of annual profit (population value, zero benchmark) & \cref{def:sharpe}\\
+$\mu_0$, $m_{2,0}$, $\kappa_0$, $\theta_0$ & The same quantities for no filter (every signal traded); symmetric case $\kappa_0=(2p-1)^2$ & \cref{def:sharpe}\\
+$\theta[p,n,\pim,\pip]$, $\theta[p,n]$ & Sharpe ratio of $n$ independent binary bets per year (López de Prado), general and symmetric & \eqref{eq:ldp}\\
+$\Psi_\zeta(\kappa)$ & Quality function $\sqrt{\kappa/(1-(1-\zeta)\kappa)}$; $\theta=\sgn(\mu)\sqrt\nu\,\Psi_\zeta(\kappa)$ & \cref{thm:exact}\\
+$\varphi=\theta/\sqrt n$ & Per-signal Sharpe ratio (fixed count); $\varphi_0$ for no filter & \cref{sec:inference}\\
+\nomgroup{Plug-in formula and bet-count risk (\cref{sec:plugin})}
+$K=\sum_{i=1}^nD_i$ & Number of trades actually made in a year; $K\sim\mathrm{Bin}(n,q)$ & \cref{thm:plugin}\\
+$\mathcal D$ & $\sigma$-algebra generated by the trade decisions $D_1,\dots,D_n$ & \cref{thm:plugin}\\
+$\mu'=\E[X\mid D=1]$ & Mean payoff of a traded bet & \cref{sec:plugin}\\
+$\sigma'^2=\Var(X\mid D=1)$ & Variance of the payoff of a traded bet & \cref{sec:plugin}\\
+$m_2'=\E[X^2\mid D=1]$ & Second moment of the payoff of a traded bet & \cref{thm:plugin}\\
+$\varphi'=\mu'/\sigma'$ & Per-bet Sharpe ratio of a traded bet & \cref{sec:plugin}\\
+$\rho^2=\mu'^2/m_2'$ & Squared ratio of a traded bet's mean to the root of its second moment; $\rho^2=\varphi'^2/(1+\varphi'^2)$ & \cref{thm:plugin}\\
+$\SRpi$ & Plug-in Sharpe ratio: the formula of López de Prado evaluated at $p'$ and $nq$ & \cref{def:plugin}\\
+\nomgroup{When filtering helps (\cref{sec:improve})}
+$x=p\alpha$, $y=(1-p)\beta$ & Operating point in probability units (also used in \cref{sec:roc}) & \cref{cor:frontier}\\
+$\alpha^*(\beta)$ & Improvement frontier: the smallest true-positive rate at false-positive rate $\beta$ for which filtering raises the Sharpe ratio & \cref{cor:frontier}\\
+$Q(x)$, $x_\pm$ & Quadratic whose sign decides improvement, and its two roots & \cref{cor:frontier}\\
+\nomgroup{The optimal policy and threshold (\cref{sec:optimal})}
+$m(z)$, $v(z)$ & Conditional mean $\E[X\mid Z=z]$ and second moment $\E[X^2\mid Z=z]$ of the payoff & \cref{sec:optimal}\\
+$r(z)=m(z)/v(z)$ & Score of a bet: expected payoff per unit of expected squared payoff & \cref{sec:optimal}\\
+$C=\Prob(Y=1\mid Z)$ & Calibrated meta-probability: the meta model's probability that the signal wins & \cref{sec:optimal}\\
+$c$ & A value taken by $C$, i.e.\ a win probability & \eqref{eq:mvc}\\
+$\tilde m(c)$, $\tilde v(c)$, $\tilde r(c)$ & $m$, $v$ and $r$ written as functions of the win probability $c$; tildes are dropped when clear & \eqref{eq:mvc}\\
+$G$, $g$ & Distribution and density of $C$ & \cref{ass:density}\\
+$\clow$, $\chigh$ & Lower and upper ends of the range of $C$ & \cref{ass:density}\\
+$c_0=-\pim/(\pip-\pim)$ & Break-even probability: a bet with win probability $c_0$ has zero expected payoff & \cref{lem:rmonotone}\\
+$\bar c$ & Upper bound on the optimal threshold, $\pim(\pim-2\pip)/(\pip-\pim)^2$; equals $\tfrac34$ for symmetric payoffs & \cref{cor:bounds}\\
+$\bar\delta(C)=\E[\delta(Z)\mid C]$ & Policy averaged given $C$; it has the same $(\mu,m_2)$ as $\delta$ & \cref{sec:optimal}\\
+(P) & The problem of maximising $\kappa$ over policies with $\mu>0$ & \eqref{eq:problem}\\
+$\delta^\star$, $\tau$, $\gamma$ & Threshold policy on the score, its cut-off, and the probability of trading a tie $r=\tau$ & \cref{thm:bathtub}\\
+$\delta_t=\1\{C\ge t\}$ & Threshold policy on the calibrated probability & \cref{sec:optimal}\\
+$t$, $t^*$ & A threshold on $C$; the Sharpe-optimal threshold & \cref{thm:foc}\\
+$\mu(t)$, $m_2(t)$, $\kappa(t)$ & Moments and edge intensity of $\delta_t$ & \cref{sec:optimal}\\
+$\lambda(t)=\mu(t)/(2m_2(t))$ & Half the traded book's ratio of mean to second moment & \cref{sec:optimal}\\
+$H(t)=r(t)-\lambda(t)$ & One-half-rule gap: $\kappa$ rises where $H<0$ and falls where $H>0$ & \cref{thm:foc}\\
+$q(t)=\Prob(C\ge t)$, $\eta(t)$ & Participation rate and net edge of $\delta_t$ (symmetric payoffs) & \cref{cor:symthreshold}\\
+$p'(t)$, $M(t)$ & Both denote $\E[C\mid C\ge t]$, the win rate of the trades taken at threshold $t$ & \cref{cor:symthreshold,prop:Rsym}\\
+$e(t)=M(t)-t$ & Mean residual life of $C$ & \cref{prop:Rsym}\\
+(R) & Regularity condition that guarantees a unique optimal threshold & \eqref{eq:R}\\
+DMRL, IFR & Decreasing mean residual life; increasing failure rate (hazard $g/q$) & \cref{prop:Rsym}\\
+\nomgroup{The ROC formulation (\cref{sec:roc})}
+$f_1$, $f_0$ & Densities of an uncalibrated score $Z$ for winners and for losers & \cref{sec:roc}\\
+$\ell=f_1/f_0$ & Likelihood ratio; equals the slope of the ROC curve & \eqref{eq:rocslope}\\
+$\alpha(z)$, $\beta(z)$ & True- and false-positive rates of the rule ``trade if $Z>z$'' & \cref{sec:roc}\\
+$\alpha(\beta)$ & ROC curve: true-positive rate as a function of the false-positive rate & \cref{sec:roc}\\
+$h(\beta)$ & Edge intensity along the ROC curve, $(x-y)^2/(x+y)$ & \cref{prop:tangency}\\
+$\psi(\beta)$ & Factor whose sign is the sign of $h'(\beta)$ & \eqref{eq:hprime}\\
+$\beta^*$ & Sharpe-optimal operating point on the ROC curve & \cref{prop:tangency}\\
+\nomgroup{Inference (\cref{sec:inference})}
+$L$ & Number of out-of-sample primary signals used for evaluation & \cref{sec:inference}\\
+TP, FP, FN, TN & Confusion-matrix counts: traded winners, traded losers, skipped winners, skipped losers & \cref{sec:inference}\\
+$\hat A$, $\hat B$, $\hat W$, $\hat p$, $\hat q$, $\hat\eta$ & Sample estimates, e.g.\ $\hat A=\mathrm{TP}/L$, $\hat W=\mathrm{FN}/L$ & \cref{thm:delta,cor:paired}\\
+$\hat\varphi$, $\hat\varphi_0$ & Estimated per-signal Sharpe ratios with and without the filter & \cref{thm:delta,cor:paired}\\
+$V$ & Asymptotic variance of $\sqrt L(\hat\varphi-\varphi)$ & \cref{thm:delta}\\
+$\Sigma$ & Covariance matrix of the confusion-cell indicators & \cref{thm:delta}\\
+$\phi(a,b)$ & Per-signal Sharpe ratio as a function of the cell probabilities & \cref{thm:delta}\\
+$g_A$, $g_B$; $k$ & Gradient of $\phi$ at $(A,B)$; the constant $(q-\eta^2)^{-3/2}$ & \cref{thm:delta}\\
+$\Delta=\varphi-\varphi_0$ & Improvement in per-signal Sharpe ratio due to the filter & \cref{cor:paired}\\
+$V_\Delta$; $\bm c$, $\bm g$, $h_0$ & Asymptotic variance of $\hat\Delta$; cell probabilities $(A,B,W)$, gradient, and $\mathrm d\varphi_0/\mathrm dp$ & \cref{cor:paired}\\
+$a$ & Significance level of the paired test & \cref{cor:paired}\\
+$\hat c_k$, $\hat p'_k$, $\hat\kappa_k$ & Calibrated probability, traded precision and edge intensity when the top $k$ signals are traded & \cref{sec:inference}\\
+\nomgroup{Empirical study (\cref{sec:numerics,sec:empirical})}
+$\varsigma$ & Separation of the binormal meta score, $Z\mid Y=1\sim\mathcal N(\varsigma,1)$ & \cref{tab:threshold}\\
+$\hat\sigma_t$ & Exponentially weighted daily volatility of log returns (span $50$) & \cref{sec:empirical}\\
+$P_t$, $\mathrm{MA}_{20}$, $\mathrm{MA}_{50}$ & Closing price; its $20$- and $50$-day moving averages & \cref{sec:empirical}\\
+$x_i$ & Payoff of trade $i$ in risk units: net return divided by the barrier width $2\hat\sigma_t$ & \cref{sec:empirical}\\
+$\mathrm{DE}$ & Design effect $1+\frac1n\sum_{i\ne j}\operatorname{Corr}(R_i,R_j)$; dependence divides the Sharpe ratio by $\sqrt{\mathrm{DE}}$ & \cref{prop:design}\\
+$\theta_{\mathrm{ind}}$ & Sharpe ratio predicted under independent bets, $\sqrt n\,\mu/\sqrt{m_2-\mu^2}$ & \cref{prop:design}\\
+$\theta_{\mathrm{bin}}$ & Sharpe ratio predicted from $(p,\alpha,\beta)$ alone by the binary formula \eqref{eq:fixedsym} & \cref{tab:empirical}\\
+$\widehat{\mathrm{DE}}_{\mathrm{train}}$, $\hat\theta_{\mathrm{realised}}$ & Design effect estimated on 2006--2017; realised Sharpe ratio from monthly profit & \cref{sec:empirical}\\
+$\Delta$ (in \cref{tab:empirical}) & Realised Sharpe ratio minus that of trading every signal (not the $\Delta$ of \cref{cor:paired}) & \cref{tab:empirical}\\
+\nomgroup{Symbols used only locally}
+$c$ (\cref{prop:monotone} proof) & Shorthand for $1-\zeta$ & \cref{prop:monotone}\\
+$c$ (\cref{cor:noskill}) & Common true- and false-positive rate of a filter without skill & \cref{cor:noskill}\\
+$h(\kappa)$ (\cref{prop:monotone} proof) & $\kappa/(1-c\kappa)$, so that $\Psi_\zeta=\sqrt h$ & \cref{prop:monotone}\\
+$M$ (\cref{thm:bathtub}) & Second-moment budget $m_2(\delta)$ shared by $\delta$ and $\delta^\star$ (not $M(t)$) & \cref{thm:bathtub}\\
+$F(\tau)$ (\cref{thm:bathtub} proof) & Second moment of the policy that trades every bet scoring above $\tau$ & \cref{thm:bathtub}\\
+$e$ (\cref{rem:deterministic}) & $\E[v\1\{r=\tau\}]$, the second moment of the tied bets (not $e(t)$) & \cref{rem:deterministic}\\
+$s$, $d$ (\cref{thm:delta} proof) & $a+b$ and $a-b$ & \cref{thm:delta}\\
+$\mathcal Z_H$ (\cref{app:proofs}) & Set of zeros of $H$ & \cref{app:proofs}\\
+$\epsilon$, $\varepsilon$ & Small positive numbers & \\
+\nomgroup{Abbreviations}
+AUC & Area under the ROC curve: $0.5$ for a coin toss, $1$ for a perfect classifier & \\
+CUSUM & Cumulative-sum filter used to sample events & \cref{sec:empirical}\\
+CV & Cross-validation; \emph{purged} CV removes training labels that overlap the test period & \cref{sec:empirical}\\
+DSR, PSR & Deflated and probabilistic Sharpe ratios \cite{BaileyLdP2012,BaileyLdP2014} & \cref{sec:empirical}\\
+ETF & Exchange-traded fund: SPY (S\&P 500), IWM (Russell 2000), KBE (US banks), SOXX (semiconductors) & \cref{sec:empirical}\\
+FPR, TPR & False- and true-positive rates ($\beta$ and $\alpha$) & \cref{def:op}\\
+MC & Monte Carlo simulation & \cref{sec:numerics}\\
+ROC & Receiver operating characteristic: the curve of $\alpha$ against $\beta$ & \cref{sec:roc}\\
+VIX & CBOE Volatility Index & \cref{sec:empirical}\\
+\end{longtable}
+}
+\addtocounter{table}{-1}% longtable steps the table counter even without a caption
+
 \newpage
 
 %=====================================================================================
@@ -996,7 +1164,7 @@ Let $\mathcal Z_H:=\{t\in(a,b):H(t)=0\}$. Each $t_0\in\mathcal Z_H$ has $H'(t_0)
 
 \paragraph{Ethics.} Not applicable: the study involves no human participants, personal data or animals.
 
-\paragraph{Author contributions (CRediT).} Arei1997: Conceptualization, Formal analysis, Methodology, Software, Validation, Visualization, Writing -- original draft, Writing -- review \& editing.
+\paragraph{Author contributions (CRediT).} Arei Mohammed: Conceptualization, Formal analysis, Methodology, Software, Validation, Visualization, Writing -- original draft, Writing -- review \& editing.
 
 \paragraph{Conflict of interest.} The author declares no conflict of interest.
 
