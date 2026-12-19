@@ -47,6 +47,11 @@
 \newcommand{\chigh}{c_{\mathrm{hi}}}
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
 
+% ---------------------------------------------------------------- proofs in the appendix
+\newenvironment{proofidea}{\par\smallskip\noindent\emph{Idea of the proof.}\ }{\par\smallskip}
+\newcommand{\fullproof}[1]{The full proof is in \hyperref[pf:#1]{\cref*{app:mainproofs}, p.~\pageref*{pf:#1}}.}
+\newcommand{\proofpointer}[1]{\par\smallskip\noindent\emph{Proof.} See \hyperref[pf:#1]{\cref*{app:mainproofs}, p.~\pageref*{pf:#1}}.\par\smallskip}
+
 \title{The Sharpe Ratio of Meta-Labelled Strategies:\\[2pt]
 Exact Formulae, the Cost of Bet-Count Risk,\\[2pt] and the Sharpe-Optimal Threshold}
 \author{Arei Mohammed\\[2pt]\small Independent researcher\\\small\url{https://github.com/Arei1997/edge-intensity}}
@@ -281,7 +286,9 @@ steeper than the cost-neutral slope $(1-p)/p$ by a factor between $1$ and $3$. A
 
 \emph{Scope of the novelty claim.} A web search in December 2026 combining the terms ``meta-labeling'', ``Sharpe ratio'', ``closed-form'', ``precision'' and ``recall'' found no derivation of the results above. The nearest prior works are \cite{LdP2018,Joubert2022,MeyerBarziyJoubert2023}. The claim of novelty is bounded by that search.
 
-\paragraph{Organisation.} \Cref{sec:model} sets up the model. \Cref{sec:exact} derives the exact Sharpe ratio and \cref{sec:plugin} the plug-in bias. \Cref{sec:improve} gives the improvement criterion, \cref{sec:optimal} the optimal policy and threshold, \cref{sec:roc} the ROC formulation and \cref{sec:inference} the inference. \Cref{sec:numerics} reports the numerical checks, \cref{sec:empirical} the empirical study, and \cref{sec:discussion} discusses limitations. Auxiliary proofs are in \cref{app:proofs}.
+\paragraph{Organisation.} \Cref{sec:model} sets up the model. \Cref{sec:exact} derives the exact Sharpe ratio and \cref{sec:plugin} the plug-in bias. \Cref{sec:improve} gives the improvement criterion, \cref{sec:optimal} the optimal policy and threshold, \cref{sec:roc} the ROC formulation and \cref{sec:inference} the inference. \Cref{sec:numerics} reports the numerical checks, \cref{sec:empirical} the empirical study, and \cref{sec:discussion} discusses limitations.
+
+To keep the main text readable, the headline results are followed by a short idea of the proof, and the full proofs are collected in \cref{app:mainproofs}, linked from each result. Very short proofs stay in place. \Cref{app:proofs} contains two auxiliary lemmas.
 
 %=====================================================================================
 \section{Model}\label{sec:model}
@@ -343,21 +350,7 @@ In the symmetric case, with the \emph{net edge} $\eta:=A-B$,
 Without a filter, $\kappa_0=(2p-1)^2$ in the symmetric case and $\kappa_0=\bigl(p\pip+(1-p)\pim\bigr)^2/\bigl(p\pip^2+(1-p)\pim^2\bigr)$ in general.
 \end{lemma}
 
-\begin{proof}
-The three outcomes of a signal are
-\[
-R=\begin{cases}
-\pip & \text{if } D=1,\ Y=1, \quad\text{with probability } \Prob(Y=1)\,\Prob(D=1\mid Y=1)=p\alpha=A,\\[2pt]
-\pim & \text{if } D=1,\ Y=0, \quad\text{with probability } (1-p)\beta=B,\\[2pt]
-0 & \text{if } D=0, \hphantom{,\ Y=0} \quad\text{with probability } 1-q,
-\end{cases}
-\]
-which gives \eqref{eq:mom} and \eqref{eq:varR}. In the symmetric case $\mu=\pi(A-B)=\pi\eta$ and $m_2=\pi^2(A+B)=\pi^2q$. Since $\eta/q=(A-B)/(A+B)=2p'-1$,
-\[
-\kappa=\frac{\pi^2\eta^2}{\pi^2q}=\frac{\eta^2}{q}=q\Bigl(\frac{\eta}{q}\Bigr)^2=q\,(2p'-1)^2 .
-\]
-Without a filter, $\alpha=\beta=1$, so $A=p$, $B=1-p$, $q=1$ and $\eta=2p-1$.
-\end{proof}
+\proofpointer{lem:moments}
 
 \begin{lemma}[Range of the edge intensity]\label{lem:kapparange}
 Under \cref{ass:iid,ass:payoff}, let $q>0$ (equivalently $m_2>0$). Then $\Var(R)>0$ and
@@ -366,18 +359,7 @@ Under \cref{ass:iid,ass:payoff}, let $q>0$ (equivalently $m_2>0$). Then $\Var(R)
 \]
 \end{lemma}
 
-\begin{proof}
-Since $R=R\,\1\{D=1\}$, the Cauchy--Schwarz inequality gives
-\[
-\mu^2=\E\bigl[R\,\1\{D=1\}\bigr]^2\le\E[R^2]\;\Prob(D=1)=m_2\,q,
-\]
-so $\kappa=\mu^2/m_2\le q\le1$. Next, $R$ is not almost surely constant:
-\begin{itemize}
-\item if $0<q<1$, then $\Prob(R=0)=1-q>0$ and $\Prob(R\ne0)=q>0$;
-\item if $q=1$, then $R=X$, which equals $\pip$ with probability $p\in(0,1)$ and $\pim\ne\pip$ with probability $1-p>0$.
-\end{itemize}
-Hence $\Var(R)=m_2-\mu^2>0$, that is, $\mu^2<m_2$ and $\kappa<1$.
-\end{proof}
+\proofpointer{lem:kapparange}
 
 So every policy that trades with positive probability has a risky per-signal profit and an edge intensity strictly below $1$. A policy with $q=0$ never trades and has no Sharpe ratio; we exclude it throughout.
 
@@ -392,19 +374,7 @@ Under \cref{ass:iid,ass:payoff,ass:arrivals},
 \]
 \end{lemma}
 
-\begin{proof}
-\emph{Integrability.} Since $|S|\le N\max(\pip,|\pim|)$, we have $\E[S^2]\le\max(\pip,|\pim|)^2\,\E[N^2]<\infty$.
-
-\emph{Conditional moments.} $N$ is independent of $(R_i)_{i\ge1}$, and given $N=k$ the sum $S$ is a sum of $k$ i.i.d.\ copies of $R$. Hence
-\[
-\E[S\mid N]=N\mu,\qquad \Var(S\mid N)=N\Var(R).
-\]
-\emph{Unconditional moments.} The laws of total expectation and total variance give
-\begin{align*}
-\E[S]&=\E\bigl[\E[S\mid N]\bigr]=\nu\mu,\\
-\Var(S)&=\E\bigl[\Var(S\mid N)\bigr]+\Var\bigl(\E[S\mid N]\bigr)=\nu\Var(R)+\mu^2\Var(N)=\nu\Var(R)+\omega\mu^2 .\qedhere
-\end{align*}
-\end{proof}
+\proofpointer{lem:compound}
 
 \begin{theorem}[Exact Sharpe ratio of a filtered strategy]\label{thm:exact}
 Under \cref{ass:iid,ass:payoff,ass:arrivals}, for any policy that trades with positive probability ($q>0$),
@@ -417,25 +387,9 @@ Under \cref{ass:iid,ass:payoff,ass:arrivals}, for any policy that trades with po
 The denominator is strictly positive.
 \end{theorem}
 
-\begin{proof}
-By \cref{lem:compound} and $\omega=\zeta\nu$,
-\[
-\Var(S)=\nu\,(m_2-\mu^2)+\zeta\nu\,\mu^2=\nu\bigl(m_2-(1-\zeta)\mu^2\bigr).
-\]
-This is strictly positive, using $\Var(R)=m_2-\mu^2>0$ from \cref{lem:kapparange}:
-\[
-m_2-(1-\zeta)\mu^2\ \ge\
-\begin{cases}
-m_2-\mu^2>0 & \text{if }\zeta\le1,\\
-m_2>0 & \text{if }\zeta>1.
-\end{cases}
-\]
-Therefore
-\[
-\theta=\frac{\E[S]}{\sqrt{\Var(S)}}=\frac{\nu\mu}{\sqrt{\nu\,\bigl(m_2-(1-\zeta)\mu^2\bigr)}}=\frac{\sqrt\nu\,\mu}{\sqrt{m_2-(1-\zeta)\mu^2}} .
-\]
-Dividing the numerator and the denominator by $\sqrt{m_2}$, and using $|\mu|/\sqrt{m_2}=\sqrt\kappa$, gives the second form in \eqref{eq:exact}.
-\end{proof}
+\begin{proofidea}
+Condition on the number of signals $N$: given $N$, the annual profit is a sum of $N$ i.i.d.\ copies of $R$, so the laws of total expectation and total variance give $\E[S]=\nu\mu$ and $\Var(S)=\nu\bigl(m_2-(1-\zeta)\mu^2\bigr)$ (\cref{lem:compound}). Dividing, and normalising by $\sqrt{m_2}$, gives \eqref{eq:exact}. \fullproof{thm:exact}
+\end{proofidea}
 
 \begin{corollary}[Fixed and Poisson counts]\label{cor:fixedpoisson}
 For a fixed count $N\equiv n$,
@@ -524,46 +478,9 @@ Let $N\equiv n$, $0<q<1$ and $\sigma'>0$. Let $K:=\sum_{i=1}^nD_i$ be the number
 \end{enumerate}
 \end{theorem}
 
-\begin{proof}
-(i) The $D_i$ are i.i.d.\ Bernoulli$(q)$ by \cref{ass:iid}, so $K\sim\mathrm{Bin}(n,q)$. Let $\mathcal D:=\sigma(D_1,\dots,D_n)$. Because the pairs $(Y_i,D_i)$ are i.i.d., conditionally on $\mathcal D$ the variables $Y_1,\dots,Y_n$ are independent, and $Y_i$ has the law of $Y$ given $D=D_i$. Therefore, conditionally on $\mathcal D$, $S=\sum_{i:D_i=1}X_i$ is a sum of $K$ independent copies of $X$ given $D=1$, so
-\[
-\E[S\mid\mathcal D]=K\mu',\qquad \Var(S\mid\mathcal D)=K\sigma'^2 .
-\]
-By the law of total variance and $\E[K]=nq$, $\Var(K)=nq(1-q)$,
-\[
-\Var(S)=\E[K]\sigma'^2+\Var(K)\mu'^2=nq\sigma'^2+nq(1-q)\mu'^2 .
-\]
-
-(ii) Since $\E[S]=nq\mu'$, part (i) gives
-\[
-\theta=\frac{nq\mu'}{\sqrt{nq\sigma'^2+nq(1-q)\mu'^2}}
-=\frac{\sqrt{nq}\,\mu'}{\sigma'\sqrt{1+(1-q)\mu'^2/\sigma'^2}}
-=\frac{\SRpi}{\sqrt{1+(1-q)\varphi'^2}} .
-\]
-For the second form in \eqref{eq:ratio}, use $m_2'=\sigma'^2+\mu'^2$ and $\rho^2=\mu'^2/m_2'$:
-\[
-1+(1-q)\varphi'^2=\frac{\sigma'^2+(1-q)\mu'^2}{\sigma'^2}=\frac{m_2'-q\mu'^2}{m_2'-\mu'^2}=\frac{1-q\rho^2}{1-\rho^2},
-\qquad
-\rho^2=\frac{\mu'^2}{\sigma'^2+\mu'^2}=\frac{\varphi'^2}{1+\varphi'^2}.
-\]
-
-(iii) Since $0<q<1$, the factor $\sqrt{1+(1-q)\varphi'^2}$ is at least $1$, with equality if and only if $\varphi'=0$, that is, $\mu'=0$.
-
-(iv) In the symmetric case, $2p'-1=\eta/q$ and $p'(1-p')=AB/q^2$, so
-\[
-\varphi'^2=\frac{(2p'-1)^2}{4p'(1-p')}=\frac{\eta^2}{4AB},\qquad
-\SRpi^2=nq\,\varphi'^2=\frac{nq\,\eta^2}{4AB},\qquad
-\theta^2=\frac{n\,\eta^2}{q-\eta^2},
-\]
-the last by \eqref{eq:fixedsym}. Subtracting, and using $4AB=(A+B)^2-(A-B)^2=q^2-\eta^2$,
-\begin{align*}
-\SRpi^2-\theta^2
-&=n\eta^2\,\frac{q\,(q-\eta^2)-4AB}{4AB\,(q-\eta^2)}
-=n\eta^2\,\frac{q^2-q\eta^2-q^2+\eta^2}{4AB\,(q-\eta^2)}
-=\frac{n\,\eta^4\,(1-q)}{4AB\,(q-\eta^2)} ,
-\end{align*}
-which is \eqref{eq:gap}. The denominator is positive because $q-\eta^2=\Var(R)/\pi^2>0$.
-\end{proof}
+\begin{proofidea}
+Condition on which signals are traded. The number of trades $K$ is binomial, and given $K$ the profit is a sum of $K$ independent traded bets. The law of total variance then splits $\Var(S)$ into outcome risk and the bet-count term $\Var(K)\,\mu'^2$, which the plug-in formula leaves out. \fullproof{thm:plugin}
+\end{proofidea}
 
 \begin{remark}[Size of the bias]
 The overstatement factor $\sqrt{1+(1-q)\varphi'^2}$ is close to $1$ in the regime emphasised in \cite[\S15.2]{LdP2018}, where $p'$ is barely above $\tfrac12$ and $\varphi'$ is small. It becomes material exactly when meta-labelling is most successful, with a strong filter (small $q$) leaving a high per-bet Sharpe ratio $\varphi'$. For $p=0.6$, $\alpha=0.9$, $\beta=0.3$ and $n=100$, the plug-in value is $6.70$ while the exact value is $6.04$, an overstatement of $11\%$ (\cref{tab:exact}).
@@ -597,16 +514,9 @@ q\,(2p'-1)^2>(2p-1)^2\iff \bigl(p\alpha-(1-p)\beta\bigr)^2>(2p-1)^2\bigl(p\alpha
 \end{equation}
 \end{theorem}
 
-\begin{proof}
-By \cref{thm:exact}, $\theta_0=\sqrt\nu\,\Psi_\zeta(\kappa_0)>0$, and
-\[
-\theta=\begin{cases}
-\sgn(\mu)\sqrt\nu\,\Psi_\zeta(\kappa)\le0<\theta_0 & \text{if }\mu\le0,\\[2pt]
-\sqrt\nu\,\Psi_\zeta(\kappa) & \text{if }\mu>0.
-\end{cases}
-\]
-In the second case $\theta>\theta_0$ if and only if $\kappa>\kappa_0$, because $\Psi_\zeta$ is strictly increasing (\cref{prop:monotone}). Writing $\kappa$ and $\kappa_0$ out with \cref{lem:moments} gives \eqref{eq:improve}. In the symmetric case $\kappa=\eta^2/q=q(2p'-1)^2$, $\kappa_0=(2p-1)^2$, and $\mu>0$ means $\eta>0$, which gives \eqref{eq:improvesym}.
-\end{proof}
+\begin{proofidea}
+If $\mu>0$, both Sharpe ratios equal $\sqrt\nu\,\Psi_\zeta(\cdot)$, evaluated at $\kappa$ and at $\kappa_0$, and $\Psi_\zeta$ is strictly increasing (\cref{prop:monotone}). If $\mu\le0$, the filtered Sharpe ratio is not positive. \fullproof{thm:improve}
+\end{proofidea}
 
 The criterion has a simple reading: meta-labelling pays off if and only if the participation-weighted squared edge of the traded bets exceeds the squared edge of the primary model. The trade-off between precision and frequency noted in \cite[\S15.2]{LdP2018} is thus resolved exactly, and the resolution is the same for fixed, Poisson or overdispersed signal arrivals.
 
@@ -618,33 +528,7 @@ Let $\pip=-\pim$, $p>\tfrac12$ and $\kappa_0=(2p-1)^2$. For $\beta\in[0,1]$ defi
 Then a policy with operating point $(\beta,\alpha)$ raises the Sharpe ratio if and only if $\alpha>\alpha^*(\beta)$. The frontier has the following properties: $\alpha^*(0)=\kappa_0/p$; $\alpha^*(1)=1$; $\alpha^*$ is strictly increasing and strictly concave; and $\alpha^*(\beta)>\beta$ for all $\beta\in[0,1)$.
 \end{corollary}
 
-\begin{proof}
-\emph{The frontier.} Write $x:=p\alpha$ and $y:=(1-p)\beta$. By \eqref{eq:improvesym}, the filter helps if and only if $x>y$ and $(x-y)^2>\kappa_0(x+y)$, that is,
-\[
-Q(x):=x^2-(2y+\kappa_0)\,x+y^2-\kappa_0y>0 .
-\]
-The discriminant of $Q$ is $(2y+\kappa_0)^2-4(y^2-\kappa_0y)=\kappa_0^2+8\kappa_0y>0$, so $Q$ has two real roots
-\[
-x_\pm=y+\frac{\kappa_0}{2}\pm s(y),\qquad s(y):=\sqrt{\frac{\kappa_0^2}{4}+2\kappa_0y}\ \ge\ \frac{\kappa_0}{2}.
-\]
-The bound $s(y)\ge\kappa_0/2$ gives $x_-\le y$. So on $\{x>y\}$ the condition $Q(x)>0$ is equivalent to $x>x_+$, and dividing by $p$ gives $\alpha>\alpha^*(\beta)=x_+/p$.
-
-\emph{End points.} At $\beta=0$, $y=0$ and $x_+=\kappa_0$. At $\beta=1$, $y=1-p$ and
-\begin{align*}
-s(1-p)^2&=\frac{\kappa_0}{4}\bigl((2p-1)^2+8-8p\bigr)=\frac{\kappa_0\,(3-2p)^2}{4},\\
-x_+&=1-p+\tfrac12(2p-1)^2+\tfrac12(2p-1)(3-2p)=1-p+(2p-1)=p,
-\end{align*}
-so $\alpha^*(1)=1$.
-
-\emph{Shape.} Differentiating in $y$,
-\[
-\frac{\mathrm dx_+}{\mathrm dy}=1+\frac{\kappa_0}{s(y)}>0,\qquad
-\frac{\mathrm d^2x_+}{\mathrm dy^2}=-\frac{\kappa_0^2}{s(y)^3}<0 .
-\]
-Since $y$ is an increasing affine function of $\beta$, $\alpha^*$ is strictly increasing and strictly concave.
-
-\emph{Above the chance line.} On the chance line $\alpha=\beta<1$ we have $\kappa=\eta^2/q=\beta(2p-1)^2<\kappa_0$, so the point $(\beta,\beta)$ does not improve and $\alpha^*(\beta)\ge\beta$. If $\alpha^*(\beta)=\beta$, continuity would give $\kappa=\kappa_0$ at $(\beta,\beta)$, a contradiction. Hence $\alpha^*(\beta)>\beta$.
-\end{proof}
+\proofpointer{cor:frontier}
 
 \begin{figure}[t]
 \centering
@@ -732,16 +616,7 @@ r'(c)=\frac{-\pip\pim(\pip-\pim)}{v(c)^2}>0 .
 Moreover $r(c_0)=0$ at the break-even probability $c_0:=-\pim/(\pip-\pim)\in(0,1)$, and $r(1)=1/\pip$.
 \end{lemma}
 
-\begin{proof}
-Both $m$ and $v$ are affine in $c$, with $m'=\pip-\pim$ and $v'=\pip^2-\pim^2=(\pip-\pim)(\pip+\pim)$. Hence
-\begin{align*}
-m'v-mv'
-&=(\pip-\pim)\Bigl[c\pip^2+(1-c)\pim^2-\bigl(c\pip+(1-c)\pim\bigr)(\pip+\pim)\Bigr]\\
-&=(\pip-\pim)\bigl[-c\,\pip\pim-(1-c)\,\pip\pim\bigr]
-=-\pip\pim\,(\pip-\pim),
-\end{align*}
-which is positive because $\pip\pim<0<\pip-\pim$. So $r'=(m'v-mv')/v^2>0$. Finally, $m(c_0)=0$ and $r(1)=m(1)/v(1)=\pip/\pip^2=1/\pip$.
-\end{proof}
+\proofpointer{lem:rmonotone}
 
 With binary payoffs, every policy $\delta$ can be replaced by $\bar\delta(C):=\E[\delta(Z)\mid C]$ without changing $(\mu,m_2)$. By \cref{lem:policymoments},
 \[
@@ -759,50 +634,9 @@ Let $\delta$ be any policy with $\mu(\delta)>0$ and put $M:=m_2(\delta)$. There 
 satisfies $m_2(\delta^\star)=M$ and $\mu(\delta^\star)\ge\mu(\delta)$. Consequently $\kappa(\delta^\star)\ge\kappa(\delta)$ and $\theta(\delta^\star)\ge\theta(\delta)$. For binary payoffs, $\delta^\star$ is a threshold rule on the calibrated probability $C$: there exist $t\in[0,1]$ and $\gamma'\in[0,1]$ with $\delta^\star=\1\{C>t\}+\gamma'\1\{C=t\}$ almost surely.
 \end{theorem}
 
-\begin{proof}
-\emph{Step 0: the trivial case.} If $M=\E[v(Z)]$, then $\E[(1-\delta(Z))v(Z)]=0$ with $v>0$, so $\delta=1$ almost surely, and $\delta$ is itself the threshold policy with $\tau=-\infty$. Assume henceforth $M<\E[v(Z)]$.
-
-\emph{Step 1: matching the second moment.} Note $M>0$, because $\mu(\delta)>0$ forces $\Prob(\delta(Z)>0)>0$. Define
-\[
-F(\tau):=\E\bigl[v(Z)\,\1\{r(Z)>\tau\}\bigr],\qquad F(\tau-)=\E\bigl[v(Z)\,\1\{r(Z)\ge\tau\}\bigr].
-\]
-$F$ is non-increasing and right-continuous, with
-\[
-\lim_{\tau\to-\infty}F(\tau)=\E[v(Z)]>M,\qquad \lim_{\tau\to\infty}F(\tau)=0<M .
-\]
-Let $\tau:=\inf\{u:F(u)\le M\}$. The set is non-empty because $F\to0$, and bounded below because $F(u)>M$ for all sufficiently negative $u$; so $\tau$ is finite. Right-continuity gives $F(\tau)\le M$, and $F(u)>M$ for $u<\tau$ gives $F(\tau-)\ge M$. Now choose
-\[
-\gamma:=\begin{cases}
-0 & \text{if }F(\tau-)=F(\tau)\ (\text{then }F(\tau)=M),\\[2pt]
-\dfrac{M-F(\tau)}{F(\tau-)-F(\tau)}\in[0,1] & \text{otherwise.}
-\end{cases}
-\]
-Since $F(\tau-)-F(\tau)=\E\bigl[v\,\1\{r=\tau\}\bigr]$, in both cases
-\[
-m_2(\delta^\star)=F(\tau)+\gamma\,\E\bigl[v\,\1\{r=\tau\}\bigr]=M .
-\]
-
-\emph{Step 2: the bathtub inequality.} Using $m=rv$ and $m_2(\delta^\star)=m_2(\delta)$,
-\begin{align*}
-\mu(\delta^\star)-\mu(\delta)
-&=\E\bigl[(\delta^\star-\delta)\,r\,v\bigr]\\
-&=\E\bigl[(\delta^\star-\delta)(r-\tau)\,v\bigr]+\tau\,\underbrace{\E\bigl[(\delta^\star-\delta)\,v\bigr]}_{=\,m_2(\delta^\star)-m_2(\delta)\,=\,0}
-=\E\bigl[(\delta^\star-\delta)(r-\tau)\,v\bigr],
-\end{align*}
-where all functions are evaluated at $Z$. The integrand is non-negative everywhere, because $v>0$ and
-\begin{itemize}
-\item on $\{r>\tau\}$: $\delta^\star=1\ge\delta$ and $r-\tau>0$;
-\item on $\{r<\tau\}$: $\delta^\star=0\le\delta$ and $r-\tau<0$;
-\item on $\{r=\tau\}$: the factor $r-\tau$ vanishes.
-\end{itemize}
-Hence $\mu(\delta^\star)\ge\mu(\delta)>0$.
-
-\emph{Step 3: conclusion.} Since $\mu(\delta^\star)\ge\mu(\delta)>0$,
-\[
-\kappa(\delta^\star)=\frac{\mu(\delta^\star)^2}{M}\ \ge\ \frac{\mu(\delta)^2}{M}=\kappa(\delta),
-\]
-and $\theta(\delta^\star)\ge\theta(\delta)$ by \cref{prop:monotone}. For binary payoffs, $r(Z)=\tilde r(C)$ with $\tilde r$ strictly increasing (\cref{lem:rmonotone}). With $t:=\tilde r^{-1}(\tau)$, suitably truncated to $[0,1]$, we get $\{r(Z)>\tau\}=\{C>t\}$ and $\{r(Z)=\tau\}=\{C=t\}$.
-\end{proof}
+\begin{proofidea}
+Rank bets by their score $r$ and spend the same second-moment budget on the highest-scoring bets first. Any other policy with that budget trades some high-score mass for low-score mass, which cannot raise the expected profit (the bathtub principle). \fullproof{thm:bathtub}
+\end{proofidea}
 
 \begin{remark}[Randomisation is not needed]\label{rem:deterministic}
 Under \cref{ass:density} below, $\{C=t\}$ is a null event and $\gamma$ plays no role. In general, fix $\tau>0$ and put
@@ -848,18 +682,7 @@ Assume $\mu_0>0$. Then:
 \end{enumerate}
 \end{lemma}
 
-\begin{proof}
-If $\chigh\le c_0$ then $m(C)\le0$ almost surely and $\mu_0\le0$; hence $\chigh>c_0$. Since $m<0$ below $c_0$ and $m>0$ above it,
-\[
-\mu(t)=\begin{cases}
-\mu_0-\displaystyle\int_{\clow}^{t}m\,g\ \ge\ \mu_0>0 & \text{if } t\le c_0,\\[8pt]
-\displaystyle\int_{t}^{\chigh}m\,g\ >\ 0 & \text{if } c_0<t<\chigh,
-\end{cases}
-\qquad
-m_2(t)\ge\min(\pip^2,\pim^2)\,\Prob(C\ge t)>0 .
-\]
-Continuity follows from the integral representation, and $\kappa(t)\le\Prob(C\ge t)$ is \cref{lem:kapparange} applied to $\delta_t$. Since $\kappa(\clow)=\kappa_0>0$ and $\kappa(t)\to0$ as $t\uparrow\chigh$, there is $t_1<\chigh$ with $\kappa<\kappa_0$ on $(t_1,\chigh)$. The maximum of the continuous function $\kappa$ on the compact set $[\clow,t_1]$ is therefore a global maximum on $[\clow,\chigh)$.
-\end{proof}
+\proofpointer{lem:family}
 
 \begin{theorem}[First-order condition]\label{thm:foc}
 Under \cref{ass:iid,ass:payoff,ass:arrivals,ass:density} and $\mu_0>0$, $\kappa$ is continuously differentiable on $(\clow,\chigh)$, with
@@ -876,39 +699,9 @@ t^*=\frac{\lambda\pim^2-\pim}{(\pip-\pim)\bigl(1-\lambda(\pip+\pim)\bigr)},\qqua
 \end{equation}
 \end{theorem}
 
-\begin{proof}
-\emph{Derivative.} By the fundamental theorem of calculus and the continuity of $mg$ and $vg$ on $(\clow,\chigh)$,
-\[
-\mu'(t)=-m(t)\,g(t),\qquad m_2'(t)=-v(t)\,g(t).
-\]
-Using $m=rv$, the quotient rule gives
-\begin{align*}
-\kappa'
-&=\frac{2\mu\mu'm_2-\mu^2m_2'}{m_2^2}
-=\frac{g\,\mu\,(\mu v-2m\,m_2)}{m_2^2}
-=-\frac{g\,\mu\,v}{m_2^2}\,\bigl(2m_2\,r-\mu\bigr)
-=-\frac{2g\mu v}{m_2}\Bigl(r-\frac{\mu}{2m_2}\Bigr),
-\end{align*}
-which is \eqref{eq:kappaprime}, and it is continuous.
-
-\emph{One-half rule.} Since $g,v,\mu,m_2>0$ on $(\clow,\chigh)$ by \cref{lem:family}, $\sgn\kappa'=-\sgn H$. An interior maximiser therefore has $\kappa'(t^*)=0$, that is, $H(t^*)=0$, which is \eqref{eq:halfrule}.
-
-\emph{Closed form.} Write $\lambda=\lambda(t^*)$. The one-half rule $m(t^*)=\lambda\,v(t^*)$ reads
-\[
-c\,\pip+(1-c)\,\pim=\lambda\bigl(c\,\pip^2+(1-c)\,\pim^2\bigr),\qquad c=t^*,
-\]
-which is linear in $c$:
-\[
-c\,\bigl[(\pip-\pim)-\lambda(\pip^2-\pim^2)\bigr]=\lambda\pim^2-\pim .
-\]
-Since $\pip^2-\pim^2=(\pip-\pim)(\pip+\pim)$, this is \eqref{eq:tstar}. The coefficient of $c$ is non-zero: \cref{cor:bounds}, whose proof uses only \eqref{eq:halfrule}, shows $0<\lambda<1/(2\pip)$, so
-\[
-\lambda(\pip+\pim)\ \begin{cases}
-<\tfrac12\bigl(1+\pim/\pip\bigr)<1 & \text{if }\pip+\pim>0,\\[2pt]
-\le0<1 & \text{if }\pip+\pim\le0.
-\end{cases}\qedhere
-\]
-\end{proof}
+\begin{proofidea}
+Differentiate $\kappa(t)=\mu(t)^2/m_2(t)$ using $\mu'=-mg$ and $m_2'=-vg$. The derivative factors into a positive term times $-H(t)$, so it vanishes exactly where the one-half rule holds. \fullproof{thm:foc}
+\end{proofidea}
 
 \begin{remark}[Marginal interpretation]
 Formula \eqref{eq:halfrule} can be read without a density. Add a sliver of probability mass $\varepsilon$ of bets with conditional mean $m$ and second moment $v$ to the traded book. Then $\log\kappa=2\log\mu-\log m_2$ changes by
@@ -930,25 +723,7 @@ t=\frac{1+2\,p'(t)}{4},\qquad p'(t):=\E[C\mid C\ge t] .
 Here $p'(t)$ is the precision of the traded set, because $\Prob(Y=1\mid C\ge t)=\E[C\mid C\ge t]$ by calibration.
 \end{corollary}
 
-\begin{proof}
-With $\pip=-\pim=\pi$, the per-bet quantities are
-\[
-m(c)=\pi(2c-1),\qquad v(c)=\pi^2,\qquad r(c)=\frac{2c-1}{\pi},
-\]
-and the threshold policy has
-\begin{gather*}
-\mu(t)=\pi\,\eta(t),\qquad m_2(t)=\pi^2q(t),\qquad\text{where}\\
-q(t):=\Prob(C\ge t),\qquad \eta(t):=\E\bigl[(2C-1)\1\{C\ge t\}\bigr]=q(t)\bigl(2p'(t)-1\bigr).
-\end{gather*}
-So $\lambda(t)=\mu(t)/(2m_2(t))=(2p'(t)-1)/(2\pi)$, and
-\[
-H(t)=0\iff\frac{2t-1}{\pi}=\frac{2p'(t)-1}{2\pi}\iff t=\frac12+\frac{2p'(t)-1}{4}=\frac{1+2p'(t)}{4}.
-\]
-Finally, since $\{C\ge t\}\in\sigma(Z)$,
-\[
-\Prob(Y=1\mid C\ge t)=\E\bigl[\Prob(Y=1\mid Z)\mid C\ge t\bigr]=\E[C\mid C\ge t]=p'(t).\qedhere
-\]
-\end{proof}
+\proofpointer{cor:symthreshold}
 
 \begin{corollary}[Location of the optimal threshold]\label{cor:bounds}
 Every interior maximiser $t^*$ satisfies
@@ -958,27 +733,7 @@ c_0<t^*<\bar c:=\frac{\pim(\pim-2\pip)}{(\pip-\pim)^2},
 equivalently $0<r(t^*)<\tfrac12r(1)=1/(2\pip)$. For symmetric payoffs, $t^*\in(\tfrac12,\tfrac34)$. In particular, the Sharpe-optimal policy declines some bets with strictly positive expected profit.
 \end{corollary}
 
-\begin{proof}
-By \eqref{eq:halfrule}, $r(t^*)=\lambda(t^*)=\mu(t^*)/(2m_2(t^*))>0=r(c_0)$, so $t^*>c_0$ by \cref{lem:rmonotone}. Next,
-\[
-\frac{\mu(t^*)}{m_2(t^*)}=\frac{\int_{t^*}^{\chigh}r(c)\,v(c)g(c)\,\mathrm dc}{\int_{t^*}^{\chigh}v(c)g(c)\,\mathrm dc}
-\]
-is an average of $r$ over $(t^*,\chigh)$ with the positive weight $vg$. Since $r$ is strictly increasing, this average is strictly below $r(\chigh)\le r(1)=1/\pip$, so
-\[
-r(t^*)=\frac12\cdot\frac{\mu(t^*)}{m_2(t^*)}<\frac{1}{2\pip}.
-\]
-The point where $r(c)=1/(2\pip)$ solves
-\begin{align*}
-2\pip\bigl(c\,\pip+(1-c)\,\pim\bigr)=c\,\pip^2+(1-c)\,\pim^2
-&\iff c\,\pip^2=(1-c)\,\pim(\pim-2\pip)\\
-&\iff c=\frac{\pim(\pim-2\pip)}{\pip^2-2\pip\pim+\pim^2}=\bar c .
-\end{align*}
-By monotonicity of $r$, $t^*<\bar c$. For $\pip=-\pim$,
-\[
-c_0=\frac12,\qquad \bar c=\frac{(-\pip)(-3\pip)}{4\pip^2}=\frac34 .
-\]
-Bets with $c\in(c_0,t^*)$ have $m(c)>0$ and are declined.
-\end{proof}
+\proofpointer{cor:bounds}
 
 \begin{remark}[Comparison with other thresholds]
 For symmetric payoffs, the accuracy-maximising (Bayes) threshold and the break-even threshold both equal $\tfrac12$. The Sharpe-optimal threshold is strictly more conservative, $t^*=\tfrac12+\tfrac14(2p'-1)$, and moves towards $\tfrac34$ as the traded precision approaches $1$. The $F_1$-optimal threshold on a calibrated probability equals half the optimal $F_1$ score \cite{LiptonElkanNarayanaswamy2014}. Both rules are self-referential fixed points: the $F_1$ threshold depends on the $F_1$ score it attains, and the Sharpe threshold on the precision $p'$ of the set it trades. The two generally differ, because $F_1$ and $\kappa$ trade precision against participation in different ways.
@@ -1013,28 +768,9 @@ Then exactly one of the following holds.
 Case (a) occurs whenever $H(\clow)<0$ and case (b) whenever $H(\clow)>0$. In both cases the optimum is also optimal among all policies (\cref{thm:bathtub}).
 \end{theorem}
 
-\begin{proof}
-We first compute $H'$ at a zero. From $\mu'=-mg$ and $m_2'=-vg$,
-\[
-\lambda'=\frac{\mu'm_2-\mu m_2'}{2m_2^2}=\frac{g\,(-m\,m_2+\mu\,v)}{2m_2^2}=\frac{g\,v\,(\mu-r\,m_2)}{2m_2^2} .
-\]
-At a zero of $H$ we have $r=\mu/(2m_2)$, so $\mu-r\,m_2=\mu/2$ and
-\[
-\lambda'=\frac{g\,v\,\mu}{4m_2^2},\qquad H'=r'-\lambda'>0
-\]
-by \eqref{eq:R}. Moreover $H$ is continuous on $[\clow,\chigh)$. As $t\uparrow\chigh$, $\lambda(t)$ is half a $vg$-weighted average of $r$ over $(t,\chigh)$, so
-\[
-\lambda(t)\to\tfrac12\,r(\chigh),\qquad r(t)\to r(\chigh),\qquad
-\lim_{t\uparrow\chigh}H(t)=\tfrac12\,r(\chigh)>0,
-\]
-where $r(\chigh)>0$ because $\chigh>c_0$ (\cref{lem:family}).
-
-(a) If $H$ has a zero $t^*\in(\clow,\chigh)$, it is unique by \cref{lem:singlecrossing}, with $H<0$ on $(\clow,t^*)$ and $H>0$ on $(t^*,\chigh)$. By \eqref{eq:kappaprime}, $\kappa'>0$ on $(\clow,t^*)$ and $\kappa'<0$ on $(t^*,\chigh)$. Since $\kappa$ is continuous on $[\clow,\chigh)$, it is strictly increasing on $[\clow,t^*]$ and strictly decreasing on $[t^*,\chigh)$, so $t^*$ is its unique maximiser. Since $\kappa(t^*)>\kappa(\clow)=\kappa_0$, \cref{thm:improve} gives $\theta>\theta_0$.
-
-(b) If $H$ has no zero in $(\clow,\chigh)$, then, being continuous with $\lim_{t\uparrow\chigh}H(t)>0$, it is positive on the whole interval by the intermediate value theorem. Hence $\kappa'<0$ on $(\clow,\chigh)$ and $\kappa$ is strictly decreasing on $[\clow,\chigh)$.
-
-Finally, if $H(\clow)<0$ then the intermediate value theorem and $\lim_{t\uparrow\chigh}H>0$ give a zero, so (a) holds; if $H(\clow)>0$ then (b) holds by \cref{lem:singlecrossing}.
-\end{proof}
+\begin{proofidea}
+Condition \eqref{eq:R} makes $H$ increase through each of its zeros, so it crosses zero at most once (\cref{lem:singlecrossing}). By \eqref{eq:kappaprime}, $\kappa$ then rises up to that crossing and falls after it. \fullproof{thm:unique}
+\end{proofidea}
 
 The condition \eqref{eq:R} is mild. For symmetric payoffs it reduces to a condition on the law of $C$ alone.
 
@@ -1046,33 +782,7 @@ M'(t)<2\qquad\text{for all }t\in(\clow,\chigh).
 Condition \eqref{eq:Msym} holds, with $M'\le1$, whenever $C$ has decreasing mean residual life (DMRL). In particular it holds whenever $g$ is log-concave on $(\clow,\chigh)$; this covers the Beta$(a,b)$ laws with $a,b\ge1$ and the uniform law.
 \end{proposition}
 
-\begin{proof}
-\emph{Reduction.} Both sides of \eqref{eq:R} scale as $1/\pi$, so take $\pi=1$. Then, with $q(t)=\Prob(C\ge t)$ and $\eta(t)=q(t)\bigl(2M(t)-1\bigr)$ as in \cref{cor:symthreshold},
-\[
-r'=2,\qquad v=1,\qquad \mu(t)=\eta(t),\qquad m_2(t)=q(t),\qquad
-\text{right side of \eqref{eq:R}}=\frac{g\,\eta}{4q^2}.
-\]
-\emph{The slope of $M$.} Since $M(t)=\int_t^{\chigh}c\,g(c)\,\mathrm dc\,/\,q(t)$, differentiation gives the classical identity
-\[
-M'(t)=\frac{g(t)}{q(t)}\bigl(M(t)-t\bigr).
-\]
-At a zero of $H$, \cref{cor:symthreshold} gives $t=\tfrac14\bigl(1+2M(t)\bigr)$, so
-\[
-M(t)-t=\frac{2M(t)-1}{4}=\frac{\eta(t)}{4q(t)},
-\qquad\text{hence}\qquad
-M'(t)=\frac{g(t)\,\eta(t)}{4q(t)^2}.
-\]
-This is exactly the right side of \eqref{eq:R}. So at zeros of $H$, \eqref{eq:R} reads $M'(t)<2$, which \eqref{eq:Msym} guarantees.
-
-\emph{DMRL.} If $C$ is DMRL, the mean residual life $e(t):=M(t)-t$ is non-increasing, so $M'(t)=1+e'(t)\le1<2$.
-
-\emph{Log-concavity.} If $g$ is log-concave on its support, then the survival function $q$ is log-concave \cite{BagnoliBergstrom2005}; that is, the hazard rate $g/q$ is non-decreasing (increasing failure rate, IFR). IFR implies DMRL \cite{ShakedShanthikumar2007}, because
-\[
-e(t)=\int_0^{\chigh-t}\frac{q(t+x)}{q(t)}\,\mathrm dx,\qquad
-\frac{q(t+x)}{q(t)}=\exp\Bigl(-\int_t^{t+x}\frac{g}{q}\Bigr),
-\]
-and for each $x>0$ the ratio is non-increasing in $t$, while the upper limit $\chigh-t$ also decreases. Beta densities with $a,b\ge1$ are log-concave.
-\end{proof}
+\proofpointer{prop:Rsym}
 
 \begin{corollary}[A one-line test for whether any filter helps]\label{cor:test}
 Under \cref{ass:density} and $\mu_0>0$, if
@@ -1082,13 +792,7 @@ r(\clow)<\frac{\mu_0}{2m_{2,0}}\qquad\Bigl(\text{symmetric payoffs: }\ \clow<\fr
 then some threshold strictly raises the Sharpe ratio. Under \eqref{eq:R} a partial converse holds: if the reverse strict inequality holds, no policy raises the Sharpe ratio.
 \end{corollary}
 
-\begin{proof}
-Condition \eqref{eq:test} is $H(\clow)<0$. By continuity $H<0$ on some interval $(\clow,\clow+\epsilon)$, where $\kappa'>0$ by \eqref{eq:kappaprime}; so $\kappa(t)>\kappa_0$ for small $t>\clow$. If instead $H(\clow)>0$, \cref{thm:unique}(b) shows that trading every signal is the optimal threshold policy, and \cref{thm:bathtub} extends this to all policies. In the symmetric case
-\[
-r(\clow)=\frac{2\clow-1}{\pi},\qquad \frac{\mu_0}{2m_{2,0}}=\frac{2p-1}{2\pi},
-\]
-which gives the symmetric form of \eqref{eq:test}.
-\end{proof}
+\proofpointer{cor:test}
 
 %=====================================================================================
 \section{The ROC formulation}\label{sec:roc}
@@ -1127,34 +831,9 @@ and is not a local maximum if the reverse strict inequality holds.
 \end{enumerate}
 \end{proposition}
 
-\begin{proof}
-The partial derivatives of $\kappa(x,y)=(x-y)^2/(x+y)$ are
-\[
-\partial_x\kappa=\frac{(x-y)(x+3y)}{(x+y)^2},\qquad
-\partial_y\kappa=-\frac{(x-y)(3x+y)}{(x+y)^2}.
-\]
-Along the ROC curve $x'=p\,\alpha'$ and $y'=1-p$, so the chain rule $h'=\partial_x\kappa\,x'+\partial_y\kappa\,y'$ gives \eqref{eq:hprime}.
-
-(i) At an interior optimum $h'=0$ and $x>y$, so $\psi=0$:
-\[
-p\,\alpha'=(1-p)\,\frac{3x+y}{x+3y}=(1-p)\,\frac{1+2p'}{3-2p'},
-\]
-where the second equality divides numerator and denominator by $x+y$ and uses $p'=x/(x+y)$. This is \eqref{eq:tangency}. By \eqref{eq:rocslope}, $\alpha'=\ell$ at the threshold, so the posterior odds there are
-\[
-\frac{t^*}{1-t^*}=\frac{p\,\ell}{1-p}=\frac{1+2p'}{3-2p'}\iff t^*=\frac{1+2p'}{4}.
-\]
-
-(ii) At a critical point $\psi=0$, so differentiating \eqref{eq:hprime} gives $h''=\frac{x-y}{(x+y)^2}\,\psi'$. Differentiating $\psi$, the cross terms $3(1-p)p\alpha'$ cancel:
-\begin{align*}
-\psi'&=(x'+3y')\,p\,\alpha'+(x+3y)\,p\,\alpha''-(3x'+y')(1-p)\\
-&=p^2\alpha'^2-(1-p)^2+(x+3y)\,p\,\alpha'' .
-\end{align*}
-At the critical point $p\,\alpha'=(1-p)(3x+y)/(x+3y)$, so
-\[
-p^2\alpha'^2-(1-p)^2=(1-p)^2\,\frac{(3x+y)^2-(x+3y)^2}{(x+3y)^2}=\frac{8(1-p)^2(x-y)(x+y)}{(x+3y)^2}.
-\]
-Hence $\psi'<0$, and so $h''<0$, if and only if \eqref{eq:curv} holds; if the reverse strict inequality holds, then $h''>0$ and $\beta^*$ is a strict local minimum.
-\end{proof}
+\begin{proofidea}
+Apply the chain rule to $\kappa(x,y)=(x-y)^2/(x+y)$ along the ROC curve $x=p\,\alpha(\beta)$, $y=(1-p)\beta$, and use \eqref{eq:rocslope} to turn the slope into posterior odds. \fullproof{prop:tangency}
+\end{proofidea}
 
 \begin{remark}[Geometry]
 For cost-sensitive classification, optimal operating points are where iso-performance lines of slope $\frac{1-p}{p}\times(\text{cost ratio})$ touch the ROC convex hull \cite{ProvostFawcett2001}. \Cref{prop:tangency} replaces the fixed slope by the state-dependent slope $\frac{1-p}{p}\cdot\frac{1+2p'}{3-2p'}$, which is larger by a factor between $1$ and $3$. The curvature condition shows why the Sharpe objective behaves differently from linear costs: $\kappa$ is jointly convex in $(x,y)$ (\cref{lem:convex}), so along a flat stretch of the ROC curve ($\alpha''=0$), for instance a randomised mixture of two thresholds, a stationary point is a minimum and the optimum lies at a vertex, in line with \cref{rem:deterministic}.
@@ -1181,40 +860,9 @@ V=\frac{q\,\bigl(q^2-\tfrac34\eta^2-\tfrac14q\eta^2\bigr)}{(q-\eta^2)^3}.
 \end{equation}
 \end{theorem}
 
-\begin{proof}
-\emph{Central limit theorem.} The two indicators $\1\{Y_j=1,D_j=1\}$ and $\1\{Y_j=0,D_j=1\}$ are mutually exclusive, so their vector has
-\[
-\text{mean }(A,B),\qquad \text{covariance }\Sigma=\operatorname{diag}(A,B)-(A,B)^\top(A,B),
-\]
-and $\sqrt L\,\bigl((\hat A,\hat B)-(A,B)\bigr)\dto\mathcal N(0,\Sigma)$ by the multivariate central limit theorem.
-
-\emph{Delta method.} The map
-\[
-\phi(a,b)=\frac{a-b}{\sqrt{a+b-(a-b)^2}}
-\]
-is continuously differentiable near $(A,B)$ because $q-\eta^2>0$. The delta method \cite[Thm.~3.1]{vanderVaart1998} gives $\sqrt L(\hat\varphi-\varphi)\dto\mathcal N\bigl(0,\nabla\phi^\top\Sigma\nabla\phi\bigr)$.
-
-\emph{Gradient.} Write $\phi$ as a function of $s=a+b$ and $d=a-b$, namely $\phi=d\,(s-d^2)^{-1/2}$. Then
-\[
-\partial_d\phi=(s-d^2)^{-1/2}+d^2(s-d^2)^{-3/2}=s\,(s-d^2)^{-3/2},\qquad
-\partial_s\phi=-\tfrac12 d\,(s-d^2)^{-3/2}.
-\]
-Since $\partial_a=\partial_s+\partial_d$ and $\partial_b=\partial_s-\partial_d$, at $(A,B)$, with $k:=(q-\eta^2)^{-3/2}$,
-\[
-g_A:=\partial_a\phi=k\,(q-\tfrac12\eta),\qquad g_B:=\partial_b\phi=-k\,(q+\tfrac12\eta).
-\]
-
-\emph{Quadratic form.} $\nabla\phi^\top\Sigma\nabla\phi=Ag_A^2+Bg_B^2-(Ag_A+Bg_B)^2$. First,
-\[
-Ag_A+Bg_B=k\bigl[q(A-B)-\tfrac12\eta(A+B)\bigr]=k\bigl[q\eta-\tfrac12q\eta\bigr]=\tfrac12kq\eta .
-\]
-Second,
-\begin{align*}
-Ag_A^2+Bg_B^2&=k^2\bigl[A(q-\tfrac12\eta)^2+B(q+\tfrac12\eta)^2\bigr]\\
-&=k^2\bigl[q^2(A+B)-q\eta(A-B)+\tfrac14\eta^2(A+B)\bigr]=k^2\bigl[q^3-\tfrac34q\eta^2\bigr].
-\end{align*}
-Therefore $V=k^2\bigl[q^3-\tfrac34q\eta^2-\tfrac14q^2\eta^2\bigr]=q\bigl(q^2-\tfrac34\eta^2-\tfrac14q\eta^2\bigr)/(q-\eta^2)^3$.
-\end{proof}
+\begin{proofidea}
+Apply the multivariate central limit theorem to the confusion-matrix frequencies $(\hat A,\hat B)$, and the delta method to $\phi(a,b)=(a-b)/\sqrt{a+b-(a-b)^2}$. \fullproof{thm:delta}
+\end{proofidea}
 
 \begin{remark}[Consistency with the non-normal Sharpe-ratio variance]
 Without a filter ($q=1$), \eqref{eq:deltavar} becomes
@@ -1242,18 +890,13 @@ Then $\sqrt L(\hat\Delta-\Delta)\dto\mathcal N(0,V_\Delta)$ with
 \begin{gather*}
 V_\Delta=\bm g^\top\bigl(\operatorname{diag}(\bm c)-\bm c\bm c^\top\bigr)\bm g,\qquad
 \bm c=(A,B,W)^\top,\\
-\bm g=\bigl(g_A-h_0,\ g_B,\ -h_0\bigr)^{\top},\qquad h_0:=\frac{1}{4\,(p(1-p))^{3/2}},
+\bm g=\bigl(g_A-h_0,\ g_B,\ -h_0\bigr)^{\top},\qquad h_0:=\frac{1}{4\,(p(1-p))^{3/2}},\\
+g_A:=k\bigl(q-\tfrac12\eta\bigr),\qquad g_B:=-k\bigl(q+\tfrac12\eta\bigr),\qquad k:=(q-\eta^2)^{-3/2},
 \end{gather*}
-with $g_A,g_B$ as in the proof of \cref{thm:delta}. By \cref{thm:improve}, $\Delta>0$ if and only if meta-labelling raises the Sharpe ratio, so rejecting $H_0:\Delta\le0$ when $\hat\Delta/\sqrt{\hat V_\Delta/L}>z_{1-a}$ is an asymptotic level-$a$ test of improvement.
+where $(g_A,g_B)$ is the gradient of $\phi$ at $(A,B)$ from the proof of \cref{thm:delta}. By \cref{thm:improve}, $\Delta>0$ if and only if meta-labelling raises the Sharpe ratio, so rejecting $H_0:\Delta\le0$ when $\hat\Delta/\sqrt{\hat V_\Delta/L}>z_{1-a}$ is an asymptotic level-$a$ test of improvement.
 \end{corollary}
 
-\begin{proof}
-The cell indicators for TP, FP and FN are mutually exclusive, with mean $\bm c$ and covariance $\operatorname{diag}(\bm c)-\bm c\bm c^\top$, so the multivariate central limit theorem applies. The filtered ratio $\varphi$ depends only on $(a,b)$, and the unfiltered $\varphi_0$ only on $p=a+w$, with
-\[
-\frac{\mathrm d\varphi_0}{\mathrm dp}=\frac{2\cdot2\sqrt{p(1-p)}-(2p-1)(1-2p)/\sqrt{p(1-p)}}{4p(1-p)}=\frac{4p(1-p)+(2p-1)^2}{4(p(1-p))^{3/2}}=h_0,
-\]
-since $4p(1-p)+(2p-1)^2=1$. The delta method gives the result. Under a fixed count, $\theta>\theta_0$ if and only if $\varphi>\varphi_0$, since $\theta=\sqrt n\varphi$ and $\theta_0=\sqrt n\varphi_0$.
-\end{proof}
+\proofpointer{cor:paired}
 
 \begin{remark}[Practical estimation of $t^*$]
 Sort the out-of-sample calibrated probabilities as $\hat c_1\ge\dots\ge\hat c_L$, with realised payoffs $x_1,\dots,x_L$. The empirical version of \cref{thm:bathtub} reduces problem \eqref{eq:problem} to a scan over $k=1,\dots,L$ of
@@ -1511,8 +1154,468 @@ mean-rev. & trade all & SPY & 0.455 & 1.000 & $-0.619$ & $-0.174$ & $-0.178$\\
 The Sharpe ratio of a meta-labelled strategy depends on the meta model only through the edge intensity $\kappa=\mu^2/\E[R^2]$. This yields an exact formula, an exact correction to the natural plug-in formula (the cost of bet-count risk), an improvement criterion that does not depend on how signals arrive, and a Sharpe-optimal threshold given by a one-half rule, $t^*=\tfrac14(1+2p')$ for symmetric payoffs, which is unique under log-concavity. The results are directly testable on the confusion matrix of an out-of-sample meta model. On four US equity ETFs from 2018 to 2026, the exact formula predicted single-ETF Sharpe ratios almost perfectly, and a design effect estimated in sample corrected the pooled predictions for cross-asset correlation. The precision-only formula and threshold selection by $F_1$ both proved misleading. Natural extensions are a design-effect model that depends on the filter, continuous bet sizing, and a test on intraday data, where per-bet edges and hence bet-count risk are larger.
 
 %=====================================================================================
+\clearpage
 \appendix
-\section{Auxiliary proofs}\label{app:proofs}
+\section{Proofs}\label{app:mainproofs}
+
+This appendix collects the proofs of the results stated in the main text, in the order in which they appear. Each heading links back to the statement.
+
+\subsection{Proofs for \cref{sec:model}}
+
+\phantomsection\label{pf:lem:moments}
+\begin{proof}[Proof of \cref{lem:moments} (p.~\pageref{lem:moments})]
+The three outcomes of a signal are
+\[
+R=\begin{cases}
+\pip & \text{if } D=1,\ Y=1, \quad\text{with probability } \Prob(Y=1)\,\Prob(D=1\mid Y=1)=p\alpha=A,\\[2pt]
+\pim & \text{if } D=1,\ Y=0, \quad\text{with probability } (1-p)\beta=B,\\[2pt]
+0 & \text{if } D=0, \hphantom{,\ Y=0} \quad\text{with probability } 1-q,
+\end{cases}
+\]
+which gives \eqref{eq:mom} and \eqref{eq:varR}. In the symmetric case $\mu=\pi(A-B)=\pi\eta$ and $m_2=\pi^2(A+B)=\pi^2q$. Since $\eta/q=(A-B)/(A+B)=2p'-1$,
+\[
+\kappa=\frac{\pi^2\eta^2}{\pi^2q}=\frac{\eta^2}{q}=q\Bigl(\frac{\eta}{q}\Bigr)^2=q\,(2p'-1)^2 .
+\]
+Without a filter, $\alpha=\beta=1$, so $A=p$, $B=1-p$, $q=1$ and $\eta=2p-1$.
+\end{proof}
+
+\phantomsection\label{pf:lem:kapparange}
+\begin{proof}[Proof of \cref{lem:kapparange} (p.~\pageref{lem:kapparange})]
+Since $R=R\,\1\{D=1\}$, the Cauchy--Schwarz inequality gives
+\[
+\mu^2=\E\bigl[R\,\1\{D=1\}\bigr]^2\le\E[R^2]\;\Prob(D=1)=m_2\,q,
+\]
+so $\kappa=\mu^2/m_2\le q\le1$. Next, $R$ is not almost surely constant:
+\begin{itemize}
+\item if $0<q<1$, then $\Prob(R=0)=1-q>0$ and $\Prob(R\ne0)=q>0$;
+\item if $q=1$, then $R=X$, which equals $\pip$ with probability $p\in(0,1)$ and $\pim\ne\pip$ with probability $1-p>0$.
+\end{itemize}
+Hence $\Var(R)=m_2-\mu^2>0$, that is, $\mu^2<m_2$ and $\kappa<1$.
+\end{proof}
+
+\subsection{Proofs for \cref{sec:exact}}
+
+\phantomsection\label{pf:lem:compound}
+\begin{proof}[Proof of \cref{lem:compound} (p.~\pageref{lem:compound})]
+\emph{Integrability.} Since $|S|\le N\max(\pip,|\pim|)$,
+\[
+\E[S^2]\le\max(\pip,|\pim|)^2\,\E[N^2]<\infty .
+\]
+
+\emph{Conditional moments.} $N$ is independent of $(R_i)_{i\ge1}$, and given $N=k$ the sum $S$ is a sum of $k$ i.i.d.\ copies of $R$. Hence
+\[
+\E[S\mid N]=N\mu,\qquad \Var(S\mid N)=N\Var(R).
+\]
+\emph{Unconditional moments.} The laws of total expectation and total variance give
+\begin{align*}
+\E[S]&=\E\bigl[\E[S\mid N]\bigr]=\nu\mu,\\
+\Var(S)&=\E\bigl[\Var(S\mid N)\bigr]+\Var\bigl(\E[S\mid N]\bigr)=\nu\Var(R)+\mu^2\Var(N)=\nu\Var(R)+\omega\mu^2 .\qedhere
+\end{align*}
+\end{proof}
+
+\phantomsection\label{pf:thm:exact}
+\begin{proof}[Proof of \cref{thm:exact} (p.~\pageref{thm:exact})]
+By \cref{lem:compound} and $\omega=\zeta\nu$,
+\[
+\Var(S)=\nu\,(m_2-\mu^2)+\zeta\nu\,\mu^2=\nu\bigl(m_2-(1-\zeta)\mu^2\bigr).
+\]
+This is strictly positive, using $\Var(R)=m_2-\mu^2>0$ from \cref{lem:kapparange}:
+\[
+m_2-(1-\zeta)\mu^2\ \ge\
+\begin{cases}
+m_2-\mu^2>0 & \text{if }\zeta\le1,\\
+m_2>0 & \text{if }\zeta>1.
+\end{cases}
+\]
+Therefore
+\[
+\theta=\frac{\E[S]}{\sqrt{\Var(S)}}=\frac{\nu\mu}{\sqrt{\nu\,\bigl(m_2-(1-\zeta)\mu^2\bigr)}}=\frac{\sqrt\nu\,\mu}{\sqrt{m_2-(1-\zeta)\mu^2}} .
+\]
+Dividing the numerator and the denominator by $\sqrt{m_2}$, and using $|\mu|/\sqrt{m_2}=\sqrt\kappa$, gives the second form in \eqref{eq:exact}.
+\end{proof}
+
+\subsection{Proofs for \cref{sec:plugin}}
+
+\phantomsection\label{pf:thm:plugin}
+\begin{proof}[Proof of \cref{thm:plugin} (p.~\pageref{thm:plugin})]
+(i) The $D_i$ are i.i.d.\ Bernoulli$(q)$ by \cref{ass:iid}, so $K\sim\mathrm{Bin}(n,q)$. Let $\mathcal D:=\sigma(D_1,\dots,D_n)$. Because the pairs $(Y_i,D_i)$ are i.i.d., conditionally on $\mathcal D$ the variables $Y_1,\dots,Y_n$ are independent, and $Y_i$ has the law of $Y$ given $D=D_i$. Therefore, conditionally on $\mathcal D$, $S=\sum_{i:D_i=1}X_i$ is a sum of $K$ independent copies of $X$ given $D=1$, so
+\[
+\E[S\mid\mathcal D]=K\mu',\qquad \Var(S\mid\mathcal D)=K\sigma'^2 .
+\]
+By the law of total variance and $\E[K]=nq$, $\Var(K)=nq(1-q)$,
+\[
+\Var(S)=\E[K]\sigma'^2+\Var(K)\mu'^2=nq\sigma'^2+nq(1-q)\mu'^2 .
+\]
+
+(ii) Since $\E[S]=nq\mu'$, part (i) gives
+\[
+\theta=\frac{nq\mu'}{\sqrt{nq\sigma'^2+nq(1-q)\mu'^2}}
+=\frac{\sqrt{nq}\,\mu'}{\sigma'\sqrt{1+(1-q)\mu'^2/\sigma'^2}}
+=\frac{\SRpi}{\sqrt{1+(1-q)\varphi'^2}} .
+\]
+For the second form in \eqref{eq:ratio}, use $m_2'=\sigma'^2+\mu'^2$ and $\rho^2=\mu'^2/m_2'$:
+\[
+1+(1-q)\varphi'^2=\frac{\sigma'^2+(1-q)\mu'^2}{\sigma'^2}=\frac{m_2'-q\mu'^2}{m_2'-\mu'^2}=\frac{1-q\rho^2}{1-\rho^2},
+\qquad
+\rho^2=\frac{\mu'^2}{\sigma'^2+\mu'^2}=\frac{\varphi'^2}{1+\varphi'^2}.
+\]
+
+(iii) Since $0<q<1$, the factor $\sqrt{1+(1-q)\varphi'^2}$ is at least $1$, with equality if and only if $\varphi'=0$, that is, $\mu'=0$.
+
+(iv) In the symmetric case, $2p'-1=\eta/q$ and $p'(1-p')=AB/q^2$, so
+\[
+\varphi'^2=\frac{(2p'-1)^2}{4p'(1-p')}=\frac{\eta^2}{4AB},\qquad
+\SRpi^2=nq\,\varphi'^2=\frac{nq\,\eta^2}{4AB},\qquad
+\theta^2=\frac{n\,\eta^2}{q-\eta^2},
+\]
+the last by \eqref{eq:fixedsym}. Subtracting, and using $4AB=(A+B)^2-(A-B)^2=q^2-\eta^2$,
+\begin{align*}
+\SRpi^2-\theta^2
+&=n\eta^2\,\frac{q\,(q-\eta^2)-4AB}{4AB\,(q-\eta^2)}
+=n\eta^2\,\frac{q^2-q\eta^2-q^2+\eta^2}{4AB\,(q-\eta^2)}
+=\frac{n\,\eta^4\,(1-q)}{4AB\,(q-\eta^2)} ,
+\end{align*}
+which is \eqref{eq:gap}. The denominator is positive because $q-\eta^2=\Var(R)/\pi^2>0$.
+\end{proof}
+
+\subsection{Proofs for \cref{sec:improve}}
+
+\phantomsection\label{pf:thm:improve}
+\begin{proof}[Proof of \cref{thm:improve} (p.~\pageref{thm:improve})]
+By \cref{thm:exact}, $\theta_0=\sqrt\nu\,\Psi_\zeta(\kappa_0)>0$, and
+\[
+\theta=\begin{cases}
+\sgn(\mu)\sqrt\nu\,\Psi_\zeta(\kappa)\le0<\theta_0 & \text{if }\mu\le0,\\[2pt]
+\sqrt\nu\,\Psi_\zeta(\kappa) & \text{if }\mu>0.
+\end{cases}
+\]
+In the second case $\theta>\theta_0$ if and only if $\kappa>\kappa_0$, because $\Psi_\zeta$ is strictly increasing (\cref{prop:monotone}). Writing $\kappa$ and $\kappa_0$ out with \cref{lem:moments} gives \eqref{eq:improve}. In the symmetric case $\kappa=\eta^2/q=q(2p'-1)^2$, $\kappa_0=(2p-1)^2$, and $\mu>0$ means $\eta>0$, which gives \eqref{eq:improvesym}.
+\end{proof}
+
+\phantomsection\label{pf:cor:frontier}
+\begin{proof}[Proof of \cref{cor:frontier} (p.~\pageref{cor:frontier})]
+\emph{The frontier.} Write $x:=p\alpha$ and $y:=(1-p)\beta$. By \eqref{eq:improvesym}, the filter helps if and only if $x>y$ and $(x-y)^2>\kappa_0(x+y)$, that is,
+\[
+Q(x):=x^2-(2y+\kappa_0)\,x+y^2-\kappa_0y>0 .
+\]
+The discriminant of $Q$ is $(2y+\kappa_0)^2-4(y^2-\kappa_0y)=\kappa_0^2+8\kappa_0y>0$, so $Q$ has two real roots
+\[
+x_\pm=y+\frac{\kappa_0}{2}\pm s(y),\qquad s(y):=\sqrt{\frac{\kappa_0^2}{4}+2\kappa_0y}\ \ge\ \frac{\kappa_0}{2}.
+\]
+The bound $s(y)\ge\kappa_0/2$ gives $x_-\le y$. So on $\{x>y\}$ the condition $Q(x)>0$ is equivalent to $x>x_+$, and dividing by $p$ gives $\alpha>\alpha^*(\beta)=x_+/p$.
+
+\emph{End points.} At $\beta=0$, $y=0$ and $x_+=\kappa_0$. At $\beta=1$, $y=1-p$ and
+\begin{align*}
+s(1-p)^2&=\frac{\kappa_0}{4}\bigl((2p-1)^2+8-8p\bigr)=\frac{\kappa_0\,(3-2p)^2}{4},\\
+x_+&=1-p+\tfrac12(2p-1)^2+\tfrac12(2p-1)(3-2p)=1-p+(2p-1)=p,
+\end{align*}
+so $\alpha^*(1)=1$.
+
+\emph{Shape.} Differentiating in $y$,
+\[
+\frac{\mathrm dx_+}{\mathrm dy}=1+\frac{\kappa_0}{s(y)}>0,\qquad
+\frac{\mathrm d^2x_+}{\mathrm dy^2}=-\frac{\kappa_0^2}{s(y)^3}<0 .
+\]
+Since $y$ is an increasing affine function of $\beta$, $\alpha^*$ is strictly increasing and strictly concave.
+
+\emph{Above the chance line.} On the chance line $\alpha=\beta<1$ we have $\kappa=\eta^2/q=\beta(2p-1)^2<\kappa_0$, so the point $(\beta,\beta)$ does not improve and $\alpha^*(\beta)\ge\beta$. If $\alpha^*(\beta)=\beta$, continuity would give $\kappa=\kappa_0$ at $(\beta,\beta)$, a contradiction. Hence $\alpha^*(\beta)>\beta$.
+\end{proof}
+
+\subsection{Proofs for \cref{sec:optimal}}
+
+\phantomsection\label{pf:lem:rmonotone}
+\begin{proof}[Proof of \cref{lem:rmonotone} (p.~\pageref{lem:rmonotone})]
+Both $m$ and $v$ are affine in $c$, with $m'=\pip-\pim$ and $v'=\pip^2-\pim^2=(\pip-\pim)(\pip+\pim)$. Hence
+\begin{align*}
+m'v-mv'
+&=(\pip-\pim)\Bigl[c\pip^2+(1-c)\pim^2-\bigl(c\pip+(1-c)\pim\bigr)(\pip+\pim)\Bigr]\\
+&=(\pip-\pim)\bigl[-c\,\pip\pim-(1-c)\,\pip\pim\bigr]
+=-\pip\pim\,(\pip-\pim),
+\end{align*}
+which is positive because $\pip\pim<0<\pip-\pim$. So $r'=(m'v-mv')/v^2>0$. Finally, $m(c_0)=0$ and $r(1)=m(1)/v(1)=\pip/\pip^2=1/\pip$.
+\end{proof}
+
+\phantomsection\label{pf:thm:bathtub}
+\begin{proof}[Proof of \cref{thm:bathtub} (p.~\pageref{thm:bathtub})]
+\emph{Step 0: the trivial case.} If $M=\E[v(Z)]$, then $\E[(1-\delta(Z))v(Z)]=0$ with $v>0$, so $\delta=1$ almost surely, and $\delta$ is itself the threshold policy with $\tau=-\infty$. Assume henceforth $M<\E[v(Z)]$.
+
+\emph{Step 1: matching the second moment.} Note $M>0$, because $\mu(\delta)>0$ forces $\Prob(\delta(Z)>0)>0$. Define
+\[
+F(\tau):=\E\bigl[v(Z)\,\1\{r(Z)>\tau\}\bigr],\qquad F(\tau-)=\E\bigl[v(Z)\,\1\{r(Z)\ge\tau\}\bigr].
+\]
+$F$ is non-increasing and right-continuous, with
+\[
+\lim_{\tau\to-\infty}F(\tau)=\E[v(Z)]>M,\qquad \lim_{\tau\to\infty}F(\tau)=0<M .
+\]
+Let $\tau:=\inf\{u:F(u)\le M\}$. The set is non-empty because $F\to0$, and bounded below because $F(u)>M$ for all sufficiently negative $u$; so $\tau$ is finite. Right-continuity gives $F(\tau)\le M$, and $F(u)>M$ for $u<\tau$ gives $F(\tau-)\ge M$. Now choose
+\[
+\gamma:=\begin{cases}
+0 & \text{if }F(\tau-)=F(\tau)\ (\text{then }F(\tau)=M),\\[2pt]
+\dfrac{M-F(\tau)}{F(\tau-)-F(\tau)}\in[0,1] & \text{otherwise.}
+\end{cases}
+\]
+Since $F(\tau-)-F(\tau)=\E\bigl[v\,\1\{r=\tau\}\bigr]$, in both cases
+\[
+m_2(\delta^\star)=F(\tau)+\gamma\,\E\bigl[v\,\1\{r=\tau\}\bigr]=M .
+\]
+
+\emph{Step 2: the bathtub inequality.} Using $m=rv$ and $m_2(\delta^\star)=m_2(\delta)$,
+\begin{align*}
+\mu(\delta^\star)-\mu(\delta)
+&=\E\bigl[(\delta^\star-\delta)\,r\,v\bigr]\\
+&=\E\bigl[(\delta^\star-\delta)(r-\tau)\,v\bigr]+\tau\,\underbrace{\E\bigl[(\delta^\star-\delta)\,v\bigr]}_{=\,m_2(\delta^\star)-m_2(\delta)\,=\,0}
+=\E\bigl[(\delta^\star-\delta)(r-\tau)\,v\bigr],
+\end{align*}
+where all functions are evaluated at $Z$. The integrand is non-negative everywhere, because $v>0$ and
+\begin{itemize}
+\item on $\{r>\tau\}$: $\delta^\star=1\ge\delta$ and $r-\tau>0$;
+\item on $\{r<\tau\}$: $\delta^\star=0\le\delta$ and $r-\tau<0$;
+\item on $\{r=\tau\}$: the factor $r-\tau$ vanishes.
+\end{itemize}
+Hence $\mu(\delta^\star)\ge\mu(\delta)>0$.
+
+\emph{Step 3: conclusion.} Since $\mu(\delta^\star)\ge\mu(\delta)>0$,
+\[
+\kappa(\delta^\star)=\frac{\mu(\delta^\star)^2}{M}\ \ge\ \frac{\mu(\delta)^2}{M}=\kappa(\delta),
+\]
+and $\theta(\delta^\star)\ge\theta(\delta)$ by \cref{prop:monotone}. For binary payoffs, $r(Z)=\tilde r(C)$ with $\tilde r$ strictly increasing (\cref{lem:rmonotone}). With $t:=\tilde r^{-1}(\tau)$, suitably truncated to $[0,1]$, we get $\{r(Z)>\tau\}=\{C>t\}$ and $\{r(Z)=\tau\}=\{C=t\}$.
+\end{proof}
+
+\phantomsection\label{pf:lem:family}
+\begin{proof}[Proof of \cref{lem:family} (p.~\pageref{lem:family})]
+If $\chigh\le c_0$ then $m(C)\le0$ almost surely and $\mu_0\le0$; hence $\chigh>c_0$. Since $m<0$ below $c_0$ and $m>0$ above it,
+\[
+\mu(t)=\begin{cases}
+\mu_0-\displaystyle\int_{\clow}^{t}m\,g\ \ge\ \mu_0>0 & \text{if } t\le c_0,\\[8pt]
+\displaystyle\int_{t}^{\chigh}m\,g\ >\ 0 & \text{if } c_0<t<\chigh,
+\end{cases}
+\qquad
+m_2(t)\ge\min(\pip^2,\pim^2)\,\Prob(C\ge t)>0 .
+\]
+Continuity follows from the integral representation, and $\kappa(t)\le\Prob(C\ge t)$ is \cref{lem:kapparange} applied to $\delta_t$. Since $\kappa(\clow)=\kappa_0>0$ and $\kappa(t)\to0$ as $t\uparrow\chigh$, there is $t_1<\chigh$ with $\kappa<\kappa_0$ on $(t_1,\chigh)$. The maximum of the continuous function $\kappa$ on the compact set $[\clow,t_1]$ is therefore a global maximum on $[\clow,\chigh)$.
+\end{proof}
+
+\phantomsection\label{pf:thm:foc}
+\begin{proof}[Proof of \cref{thm:foc} (p.~\pageref{thm:foc})]
+\emph{Derivative.} By the fundamental theorem of calculus and the continuity of $mg$ and $vg$ on $(\clow,\chigh)$,
+\[
+\mu'(t)=-m(t)\,g(t),\qquad m_2'(t)=-v(t)\,g(t).
+\]
+Using $m=rv$, the quotient rule gives
+\begin{align*}
+\kappa'
+&=\frac{2\mu\mu'm_2-\mu^2m_2'}{m_2^2}
+=\frac{g\,\mu\,(\mu v-2m\,m_2)}{m_2^2}
+=-\frac{g\,\mu\,v}{m_2^2}\,\bigl(2m_2\,r-\mu\bigr)
+=-\frac{2g\mu v}{m_2}\Bigl(r-\frac{\mu}{2m_2}\Bigr),
+\end{align*}
+which is \eqref{eq:kappaprime}, and it is continuous.
+
+\emph{One-half rule.} Since $g,v,\mu,m_2>0$ on $(\clow,\chigh)$ by \cref{lem:family}, $\sgn\kappa'=-\sgn H$. An interior maximiser therefore has $\kappa'(t^*)=0$, that is, $H(t^*)=0$, which is \eqref{eq:halfrule}.
+
+\emph{Closed form.} Write $\lambda=\lambda(t^*)$. The one-half rule $m(t^*)=\lambda\,v(t^*)$ reads
+\[
+c\,\pip+(1-c)\,\pim=\lambda\bigl(c\,\pip^2+(1-c)\,\pim^2\bigr),\qquad c=t^*,
+\]
+which is linear in $c$:
+\[
+c\,\bigl[(\pip-\pim)-\lambda(\pip^2-\pim^2)\bigr]=\lambda\pim^2-\pim .
+\]
+Since $\pip^2-\pim^2=(\pip-\pim)(\pip+\pim)$, this is \eqref{eq:tstar}. The coefficient of $c$ is non-zero: \cref{cor:bounds}, whose proof uses only \eqref{eq:halfrule}, shows $0<\lambda<1/(2\pip)$, so
+\[
+\lambda(\pip+\pim)\ \begin{cases}
+<\tfrac12\bigl(1+\pim/\pip\bigr)<1 & \text{if }\pip+\pim>0,\\[2pt]
+\le0<1 & \text{if }\pip+\pim\le0.
+\end{cases}\qedhere
+\]
+\end{proof}
+
+\phantomsection\label{pf:cor:symthreshold}
+\begin{proof}[Proof of \cref{cor:symthreshold} (p.~\pageref{cor:symthreshold})]
+With $\pip=-\pim=\pi$, the per-bet quantities are
+\[
+m(c)=\pi(2c-1),\qquad v(c)=\pi^2,\qquad r(c)=\frac{2c-1}{\pi},
+\]
+and the threshold policy has
+\begin{gather*}
+\mu(t)=\pi\,\eta(t),\qquad m_2(t)=\pi^2q(t),\qquad\text{where}\\
+q(t):=\Prob(C\ge t),\qquad \eta(t):=\E\bigl[(2C-1)\1\{C\ge t\}\bigr]=q(t)\bigl(2p'(t)-1\bigr).
+\end{gather*}
+So $\lambda(t)=\mu(t)/(2m_2(t))=(2p'(t)-1)/(2\pi)$, and
+\[
+H(t)=0\iff\frac{2t-1}{\pi}=\frac{2p'(t)-1}{2\pi}\iff t=\frac12+\frac{2p'(t)-1}{4}=\frac{1+2p'(t)}{4}.
+\]
+Finally, since $\{C\ge t\}\in\sigma(Z)$,
+\[
+\Prob(Y=1\mid C\ge t)=\E\bigl[\Prob(Y=1\mid Z)\mid C\ge t\bigr]=\E[C\mid C\ge t]=p'(t).\qedhere
+\]
+\end{proof}
+
+\phantomsection\label{pf:cor:bounds}
+\begin{proof}[Proof of \cref{cor:bounds} (p.~\pageref{cor:bounds})]
+By \eqref{eq:halfrule}, $r(t^*)=\lambda(t^*)=\mu(t^*)/(2m_2(t^*))>0=r(c_0)$, so $t^*>c_0$ by \cref{lem:rmonotone}. Next,
+\[
+\frac{\mu(t^*)}{m_2(t^*)}=\frac{\int_{t^*}^{\chigh}r(c)\,v(c)g(c)\,\mathrm dc}{\int_{t^*}^{\chigh}v(c)g(c)\,\mathrm dc}
+\]
+is an average of $r$ over $(t^*,\chigh)$ with the positive weight $vg$. Since $r$ is strictly increasing, this average is strictly below $r(\chigh)\le r(1)=1/\pip$, so
+\[
+r(t^*)=\frac12\cdot\frac{\mu(t^*)}{m_2(t^*)}<\frac{1}{2\pip}.
+\]
+The point where $r(c)=1/(2\pip)$ solves
+\begin{align*}
+2\pip\bigl(c\,\pip+(1-c)\,\pim\bigr)=c\,\pip^2+(1-c)\,\pim^2
+&\iff c\,\pip^2=(1-c)\,\pim(\pim-2\pip)\\
+&\iff c=\frac{\pim(\pim-2\pip)}{\pip^2-2\pip\pim+\pim^2}=\bar c .
+\end{align*}
+By monotonicity of $r$, $t^*<\bar c$. For $\pip=-\pim$,
+\[
+c_0=\frac12,\qquad \bar c=\frac{(-\pip)(-3\pip)}{4\pip^2}=\frac34 .
+\]
+Bets with $c\in(c_0,t^*)$ have $m(c)>0$ and are declined.
+\end{proof}
+
+\phantomsection\label{pf:thm:unique}
+\begin{proof}[Proof of \cref{thm:unique} (p.~\pageref{thm:unique})]
+We first compute $H'$ at a zero. From $\mu'=-mg$ and $m_2'=-vg$,
+\[
+\lambda'=\frac{\mu'm_2-\mu m_2'}{2m_2^2}=\frac{g\,(-m\,m_2+\mu\,v)}{2m_2^2}=\frac{g\,v\,(\mu-r\,m_2)}{2m_2^2} .
+\]
+At a zero of $H$ we have $r=\mu/(2m_2)$, so $\mu-r\,m_2=\mu/2$ and
+\[
+\lambda'=\frac{g\,v\,\mu}{4m_2^2},\qquad H'=r'-\lambda'>0
+\]
+by \eqref{eq:R}. Moreover $H$ is continuous on $[\clow,\chigh)$. As $t\uparrow\chigh$, $\lambda(t)$ is half a $vg$-weighted average of $r$ over $(t,\chigh)$, so
+\[
+\lambda(t)\to\tfrac12\,r(\chigh),\qquad r(t)\to r(\chigh),\qquad
+\lim_{t\uparrow\chigh}H(t)=\tfrac12\,r(\chigh)>0,
+\]
+where $r(\chigh)>0$ because $\chigh>c_0$ (\cref{lem:family}).
+
+(a) If $H$ has a zero $t^*\in(\clow,\chigh)$, it is unique by \cref{lem:singlecrossing}, with $H<0$ on $(\clow,t^*)$ and $H>0$ on $(t^*,\chigh)$. By \eqref{eq:kappaprime}, $\kappa'>0$ on $(\clow,t^*)$ and $\kappa'<0$ on $(t^*,\chigh)$. Since $\kappa$ is continuous on $[\clow,\chigh)$, it is strictly increasing on $[\clow,t^*]$ and strictly decreasing on $[t^*,\chigh)$, so $t^*$ is its unique maximiser. Since $\kappa(t^*)>\kappa(\clow)=\kappa_0$, \cref{thm:improve} gives $\theta>\theta_0$.
+
+(b) If $H$ has no zero in $(\clow,\chigh)$, then, being continuous with $\lim_{t\uparrow\chigh}H(t)>0$, it is positive on the whole interval by the intermediate value theorem. Hence $\kappa'<0$ on $(\clow,\chigh)$ and $\kappa$ is strictly decreasing on $[\clow,\chigh)$.
+
+Finally, if $H(\clow)<0$ then the intermediate value theorem and $\lim_{t\uparrow\chigh}H>0$ give a zero, so (a) holds; if $H(\clow)>0$ then (b) holds by \cref{lem:singlecrossing}.
+\end{proof}
+
+\phantomsection\label{pf:prop:Rsym}
+\begin{proof}[Proof of \cref{prop:Rsym} (p.~\pageref{prop:Rsym})]
+\emph{Reduction.} Both sides of \eqref{eq:R} scale as $1/\pi$, so take $\pi=1$. Then, with $q(t)=\Prob(C\ge t)$ and $\eta(t)=q(t)\bigl(2M(t)-1\bigr)$ as in \cref{cor:symthreshold},
+\[
+r'=2,\qquad v=1,\qquad \mu(t)=\eta(t),\qquad m_2(t)=q(t),\qquad
+\text{right side of \eqref{eq:R}}=\frac{g\,\eta}{4q^2}.
+\]
+\emph{The slope of $M$.} Since $M(t)=\int_t^{\chigh}c\,g(c)\,\mathrm dc\,/\,q(t)$, differentiation gives the classical identity
+\[
+M'(t)=\frac{g(t)}{q(t)}\bigl(M(t)-t\bigr).
+\]
+At a zero of $H$, \cref{cor:symthreshold} gives $t=\tfrac14\bigl(1+2M(t)\bigr)$, so
+\[
+M(t)-t=\frac{2M(t)-1}{4}=\frac{\eta(t)}{4q(t)},
+\qquad\text{hence}\qquad
+M'(t)=\frac{g(t)\,\eta(t)}{4q(t)^2}.
+\]
+This is exactly the right side of \eqref{eq:R}. So at zeros of $H$, \eqref{eq:R} reads $M'(t)<2$, which \eqref{eq:Msym} guarantees.
+
+\emph{DMRL.} If $C$ is DMRL, the mean residual life $e(t):=M(t)-t$ is non-increasing, so $M'(t)=1+e'(t)\le1<2$.
+
+\emph{Log-concavity.} If $g$ is log-concave on its support, then the survival function $q$ is log-concave \cite{BagnoliBergstrom2005}; that is, the hazard rate $g/q$ is non-decreasing (increasing failure rate, IFR). IFR implies DMRL \cite{ShakedShanthikumar2007}, because
+\[
+e(t)=\int_0^{\chigh-t}\frac{q(t+x)}{q(t)}\,\mathrm dx,\qquad
+\frac{q(t+x)}{q(t)}=\exp\Bigl(-\int_t^{t+x}\frac{g}{q}\Bigr),
+\]
+and for each $x>0$ the ratio is non-increasing in $t$, while the upper limit $\chigh-t$ also decreases. Beta densities with $a,b\ge1$ are log-concave.
+\end{proof}
+
+\phantomsection\label{pf:cor:test}
+\begin{proof}[Proof of \cref{cor:test} (p.~\pageref{cor:test})]
+Condition \eqref{eq:test} is $H(\clow)<0$. By continuity $H<0$ on some interval $(\clow,\clow+\epsilon)$, where $\kappa'>0$ by \eqref{eq:kappaprime}; so $\kappa(t)>\kappa_0$ for small $t>\clow$. If instead $H(\clow)>0$, \cref{thm:unique}(b) shows that trading every signal is the optimal threshold policy, and \cref{thm:bathtub} extends this to all policies. In the symmetric case
+\[
+r(\clow)=\frac{2\clow-1}{\pi},\qquad \frac{\mu_0}{2m_{2,0}}=\frac{2p-1}{2\pi},
+\]
+which gives the symmetric form of \eqref{eq:test}.
+\end{proof}
+
+\subsection{Proofs for \cref{sec:roc}}
+
+\phantomsection\label{pf:prop:tangency}
+\begin{proof}[Proof of \cref{prop:tangency} (p.~\pageref{prop:tangency})]
+The partial derivatives of $\kappa(x,y)=(x-y)^2/(x+y)$ are
+\[
+\partial_x\kappa=\frac{(x-y)(x+3y)}{(x+y)^2},\qquad
+\partial_y\kappa=-\frac{(x-y)(3x+y)}{(x+y)^2}.
+\]
+Along the ROC curve $x'=p\,\alpha'$ and $y'=1-p$, so the chain rule $h'=\partial_x\kappa\,x'+\partial_y\kappa\,y'$ gives \eqref{eq:hprime}.
+
+(i) At an interior optimum $h'=0$ and $x>y$, so $\psi=0$:
+\[
+p\,\alpha'=(1-p)\,\frac{3x+y}{x+3y}=(1-p)\,\frac{1+2p'}{3-2p'},
+\]
+where the second equality divides numerator and denominator by $x+y$ and uses $p'=x/(x+y)$. This is \eqref{eq:tangency}. By \eqref{eq:rocslope}, $\alpha'=\ell$ at the threshold, so the posterior odds there are
+\[
+\frac{t^*}{1-t^*}=\frac{p\,\ell}{1-p}=\frac{1+2p'}{3-2p'}\iff t^*=\frac{1+2p'}{4}.
+\]
+
+(ii) At a critical point $\psi=0$, so differentiating \eqref{eq:hprime} gives $h''=\frac{x-y}{(x+y)^2}\,\psi'$. Differentiating $\psi$, the cross terms $3(1-p)p\alpha'$ cancel:
+\begin{align*}
+\psi'&=(x'+3y')\,p\,\alpha'+(x+3y)\,p\,\alpha''-(3x'+y')(1-p)\\
+&=p^2\alpha'^2-(1-p)^2+(x+3y)\,p\,\alpha'' .
+\end{align*}
+At the critical point $p\,\alpha'=(1-p)(3x+y)/(x+3y)$, so
+\[
+p^2\alpha'^2-(1-p)^2=(1-p)^2\,\frac{(3x+y)^2-(x+3y)^2}{(x+3y)^2}=\frac{8(1-p)^2(x-y)(x+y)}{(x+3y)^2}.
+\]
+Hence $\psi'<0$, and so $h''<0$, if and only if \eqref{eq:curv} holds; if the reverse strict inequality holds, then $h''>0$ and $\beta^*$ is a strict local minimum.
+\end{proof}
+
+\subsection{Proofs for \cref{sec:inference}}
+
+\phantomsection\label{pf:thm:delta}
+\begin{proof}[Proof of \cref{thm:delta} (p.~\pageref{thm:delta})]
+\emph{Central limit theorem.} The two indicators $\1\{Y_j=1,D_j=1\}$ and $\1\{Y_j=0,D_j=1\}$ are mutually exclusive, so their vector has
+\[
+\text{mean }(A,B),\qquad \text{covariance }\Sigma=\operatorname{diag}(A,B)-(A,B)^\top(A,B),
+\]
+and $\sqrt L\,\bigl((\hat A,\hat B)-(A,B)\bigr)\dto\mathcal N(0,\Sigma)$ by the multivariate central limit theorem.
+
+\emph{Delta method.} The map
+\[
+\phi(a,b)=\frac{a-b}{\sqrt{a+b-(a-b)^2}}
+\]
+is continuously differentiable near $(A,B)$ because $q-\eta^2>0$. The delta method \cite[Thm.~3.1]{vanderVaart1998} gives $\sqrt L(\hat\varphi-\varphi)\dto\mathcal N\bigl(0,\nabla\phi^\top\Sigma\nabla\phi\bigr)$.
+
+\emph{Gradient.} Write $\phi$ as a function of $s=a+b$ and $d=a-b$, namely $\phi=d\,(s-d^2)^{-1/2}$. Then
+\[
+\partial_d\phi=(s-d^2)^{-1/2}+d^2(s-d^2)^{-3/2}=s\,(s-d^2)^{-3/2},\qquad
+\partial_s\phi=-\tfrac12 d\,(s-d^2)^{-3/2}.
+\]
+Since $\partial_a=\partial_s+\partial_d$ and $\partial_b=\partial_s-\partial_d$, at $(A,B)$, with $k:=(q-\eta^2)^{-3/2}$,
+\[
+g_A:=\partial_a\phi=k\,(q-\tfrac12\eta),\qquad g_B:=\partial_b\phi=-k\,(q+\tfrac12\eta).
+\]
+
+\emph{Quadratic form.} $\nabla\phi^\top\Sigma\nabla\phi=Ag_A^2+Bg_B^2-(Ag_A+Bg_B)^2$. First,
+\[
+Ag_A+Bg_B=k\bigl[q(A-B)-\tfrac12\eta(A+B)\bigr]=k\bigl[q\eta-\tfrac12q\eta\bigr]=\tfrac12kq\eta .
+\]
+Second,
+\begin{align*}
+Ag_A^2+Bg_B^2&=k^2\bigl[A(q-\tfrac12\eta)^2+B(q+\tfrac12\eta)^2\bigr]\\
+&=k^2\bigl[q^2(A+B)-q\eta(A-B)+\tfrac14\eta^2(A+B)\bigr]=k^2\bigl[q^3-\tfrac34q\eta^2\bigr].
+\end{align*}
+Therefore $V=k^2\bigl[q^3-\tfrac34q\eta^2-\tfrac14q^2\eta^2\bigr]=q\bigl(q^2-\tfrac34\eta^2-\tfrac14q\eta^2\bigr)/(q-\eta^2)^3$.
+\end{proof}
+
+\phantomsection\label{pf:cor:paired}
+\begin{proof}[Proof of \cref{cor:paired} (p.~\pageref{cor:paired})]
+The cell indicators for TP, FP and FN are mutually exclusive, with mean $\bm c$ and covariance $\operatorname{diag}(\bm c)-\bm c\bm c^\top$, so the multivariate central limit theorem applies. The filtered ratio $\varphi$ depends only on $(a,b)$, and the unfiltered $\varphi_0$ only on $p=a+w$, with
+\[
+\frac{\mathrm d\varphi_0}{\mathrm dp}=\frac{2\cdot2\sqrt{p(1-p)}-(2p-1)(1-2p)/\sqrt{p(1-p)}}{4p(1-p)}=\frac{4p(1-p)+(2p-1)^2}{4(p(1-p))^{3/2}}=h_0,
+\]
+since $4p(1-p)+(2p-1)^2=1$. The delta method gives the result. Under a fixed count, $\theta>\theta_0$ if and only if $\varphi>\varphi_0$, since $\theta=\sqrt n\varphi$ and $\theta_0=\sqrt n\varphi_0$.
+\end{proof}
+
+\section{Auxiliary lemmas}\label{app:proofs}
 %=====================================================================================
 
 \begin{lemma}[Joint convexity]\label{lem:convex}
