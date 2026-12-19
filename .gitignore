@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Downloaded market data (fetched again by empirical/data.py; not redistributed)
+empirical/data/
+
+# Lean build output and the Mathlib cache
+formal/.lake/
+formal/axioms.txt
+
+# LaTeX build files
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+
+# OS files
+.DS_Store
+Thumbs.db

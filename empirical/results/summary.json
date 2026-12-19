@@ -1,0 +1,65 @@
+{
+  "trend": {
+    "n_train": 2250,
+    "n_test": 1688,
+    "test_start": "2018-01-02",
+    "test_end": "2026-12-16",
+    "auc_test": 0.5760941598009648,
+    "brier_test": 0.24657671302904258,
+    "brier_base": 0.2500197998946814,
+    "avg_uniqueness": 0.7466155676342623,
+    "share_vertical": 0.22839036755386566,
+    "mean_abs_x": 1.1252546847658305,
+    "thresholds": {
+      "trade all": -Infinity,
+      "t = 0.5": 0.5,
+      "F1-optimal": 0.4,
+      "fixed point (1+2p')/4": 0.5371577574967407,
+      "kappa-max": 0.4
+    },
+    "mean_pairwise_corr_test": 0.7275263679082541
+  },
+  "meanrev": {
+    "n_train": 2250,
+    "n_test": 1688,
+    "test_start": "2018-01-02",
+    "test_end": "2026-12-16",
+    "auc_test": 0.5983262540453075,
+    "brier_test": 0.245971821463834,
+    "brier_base": 0.2499359560002341,
+    "avg_uniqueness": 0.7466155676342623,
+    "share_vertical": 0.22839036755386566,
+    "mean_abs_x": 1.125474965838985,
+    "thresholds": {
+      "trade all": -Infinity,
+      "t = 0.5": 0.5,
+      "F1-optimal": 0.42857142857142855,
+      "fixed point (1+2p')/4": 0.5176678445229682,
+      "kappa-max": 0.4928571428571429
+    },
+    "mean_pairwise_corr_test": 0.7275263679082541
+  },
+  "dsr_best": {
+    "rule": "meanrev",
+    "policy": "fixed point (1+2p')/4",
+    "realised_monthly": 0.7222676234469904,
+    "n_trials": 10,
+    "dsr": 0.5834740015690749
+  },
+  "fixed_point_minus_half": {
+    "trend": {
+      "diff": -0.02888663261692398,
+      "ci": [
+        -0.09702980814033345,
+        0.033597887473791666
+      ]
+    },
+    "meanrev": {
+      "diff": 0.10562577489439406,
+      "ci": [
+        -0.03932401235364431,
+        0.3293516197016786
+      ]
+    }
+  }
+}

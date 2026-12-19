@@ -1,0 +1,77 @@
+==============================================================================
+A. Theorem 1 / Theorem 2: exact Sharpe vs plug-in vs Monte Carlo
+==============================================================================
+    p   TPR   FPR    n    pi+    pi- |  plug-in    exact       MC |  Poisson  MC-Pois
+ 0.55  1.00  1.00  250  1.000 -1.000 |    1.589    1.589    1.589 |    1.581    1.579
+ 0.55  0.80  0.50  250  1.000 -1.000 |    4.405    4.322    4.322 |    4.169    4.169
+ 0.52  0.70  0.40  500  1.000 -1.000 |    5.424    5.301    5.297 |    5.158    5.165
+ 0.60  0.90  0.30  100  1.000 -1.000 |    6.702    6.040    6.058 |    5.170    5.173
+ 0.70  0.85  0.45  260  0.005 -0.010 |    5.266    5.165    5.166 |    4.919    4.921
+
+Ratio identity theta/theta_plugin = sqrt((1-rho^2)/(1-q rho^2)):
+  p=0.55, TPR=0.8, FPR=0.5: ratio=0.981003, formula=0.981003
+  p=0.52, TPR=0.7, FPR=0.4: ratio=0.977303, formula=0.977303
+  p=0.6, TPR=0.9, FPR=0.3: ratio=0.901161, formula=0.901161
+  p=0.7, TPR=0.85, FPR=0.45: ratio=0.980840, formula=0.980840
+
+==============================================================================
+B. Theorem 3: improvement boundary alpha*(beta) and the plug-in 'false improvement' region
+==============================================================================
+  beta=0.0: alpha*=0.018182, kappa on boundary=0.010000, (2p-1)^2=0.010000
+  beta=0.2: alpha*=0.250400, kappa on boundary=0.010000, (2p-1)^2=0.010000
+  beta=0.5: alpha*=0.540487, kappa on boundary=0.010000, (2p-1)^2=0.010000
+  beta=0.8: alpha*=0.818182, kappa on boundary=0.010000, (2p-1)^2=0.010000
+  beta=1.0: alpha*=1.000000, kappa on boundary=0.010000, (2p-1)^2=0.010000
+  theta_0=1.5891; grid points where plug-in says 'improves' but exact says 'worse': 15
+  example: TPR=0.270, FPR=0.220: plug-in=1.6057 > theta_0=1.5891 > exact=1.5811
+           MC check of exact: 1.5801
+
+==============================================================================
+C. Theorems 4-6: Sharpe-optimal threshold for a calibrated meta-probability (symmetric)
+==============================================================================
+  p=0.55, delta=1.0 (AUC=0.760):
+     brute-force optimal calibrated threshold c* = 0.63919;  (1+2p')/4 = 0.63919  (p'=0.7784)
+     ROC slope at optimum = 1.44947;  tangency formula = 1.44946
+     Sharpe (n=250): no filter 1.589 | threshold 0.5 5.325 | threshold c* 5.859
+     max_t dE[C|C>=t]/dt over grid = 0.8194  (uniqueness needs < 2)
+     local maxima of kappa(threshold): 1
+  p=0.52, delta=0.6 (AUC=0.664):
+     brute-force optimal calibrated threshold c* = 0.59012;  (1+2p')/4 = 0.59011  (p'=0.6802)
+     ROC slope at optimum = 1.32896;  tangency formula = 1.32894
+     Sharpe (n=250): no filter 0.633 | threshold 0.5 3.000 | threshold c* 3.343
+     max_t dE[C|C>=t]/dt over grid = 0.8863  (uniqueness needs < 2)
+     local maxima of kappa(threshold): 1
+  p=0.6, delta=1.5 (AUC=0.856):
+     brute-force optimal calibrated threshold c* = 0.68319;  (1+2p')/4 = 0.68320  (p'=0.8664)
+     ROC slope at optimum = 1.43764;  tangency formula = 1.43768
+     Sharpe (n=250): no filter 3.227 | threshold 0.5 8.629 | threshold c* 9.328
+     max_t dE[C|C>=t]/dt over grid = 0.7406  (uniqueness needs < 2)
+     local maxima of kappa(threshold): 1
+
+  Monte Carlo of the filtered strategy (p=0.55, delta=1, n=250):
+     trade all             : MC Sharpe 1.591   theory 1.589
+     c >= 0.5              : MC Sharpe 5.339   theory 5.325
+     c >= c*=0.6392        : MC Sharpe 5.885   theory 5.859
+
+==============================================================================
+D. Theorem 5 (asymmetric payoffs): optimal threshold fixed point r(t*) = mu(t*)/(2 m2(t*))
+==============================================================================
+  brute-force argmax kappa: t = 0.7415; root of r(t)=lambda(t): 0.74143; closed form c*(lambda) = 0.74143
+  break-even probability = 0.6667 < c*  (Corollary: optimal threshold exceeds break-even)
+  Sharpe (n=260): trade all 1.173 | trade if c >= break-even 2.780 | c* 3.169
+
+==============================================================================
+E. Theorem 8: delta-method standard error of the estimated per-signal Sharpe
+==============================================================================
+  p=0.55, TPR=0.8, FPR=0.5, m=2000: sd theory 0.02369  MC 0.02354
+  p=0.6, TPR=0.9, FPR=0.3, m=1000: sd theory 0.04000  MC 0.03990
+  p=0.55, TPR=1, FPR=1, m=1500: sd theory 0.02608  MC 0.02619
+
+==============================================================================
+F. Corollary (paired test): standard error of phi_ML_hat - phi_0_hat from one confusion matrix
+==============================================================================
+  p=0.55, TPR=0.8, FPR=0.5, m=2000: Delta=+0.17282  sd theory 0.01456  MC 0.01449  z=+11.87
+  p=0.6, TPR=0.9, FPR=0.3, m=1000: Delta=+0.39983  sd theory 0.02577  MC 0.02588  z=+15.52
+  p=0.55, TPR=0.27, FPR=0.22, m=5000: Delta=-0.00051  sd theory 0.01430  MC 0.01435  z=-0.04
+
+Done.
