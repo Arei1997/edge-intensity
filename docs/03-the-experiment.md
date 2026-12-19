@@ -58,7 +58,7 @@ Each filled dot is one fund under one rule and one threshold. The horizontal axi
 
 The hollow diamonds trade all four funds together. They sit below the line: the formula, which assumes independent bets, overstates the Sharpe ratio by about 1.5 times. The reason is that the four funds often signal on the same days and move together, so four "bets" are partly one bet.
 
-The paper's *design effect* (Proposition 10.1) measures this. It was about 2.3 on 2006–2017. Dividing the 2018–2026 prediction by √2.3 gives:
+The paper's *design effect* (Proposition 10.1) measures this. Estimated on 2006–2017 for each strategy, it was about 2.3. Dividing each 2018–2026 prediction by the square root of its own design effect gives:
 
 | Strategy | Formula (independent bets) | Corrected with the 2006–17 design effect | Actual 2018–26 |
 |---|---|---|---|
@@ -66,6 +66,10 @@ The paper's *design effect* (Proposition 10.1) measures this. It was about 2.3 o
 | Trend, threshold (1 + 2p′)/4 | 0.54 | 0.35 | 0.34 |
 | Mean reversion, threshold 50% | 0.95 | 0.62 | 0.62 |
 | Mean reversion, threshold (1 + 2p′)/4 | 1.11 | 0.73 | **0.72** |
+
+The corrected predictions are off by 0.008 on average and by 0.015 at most.
+
+One subtlety: for the mean-reversion rule, the filter itself changed the design effect, from 1.95 when trading every signal to about 2.3 with the filter. The trades it kept were more correlated with one another than the full set of signals. The "filtering helps if and only if κ rises" rule assumes the design effect stays the same, so here it overstates the filtered Sharpe ratio by about 9%. It made no difference to the conclusion, because trading every signal lost money anyway, but it is a reason to measure the design effect for each candidate filter.
 
 ### 3. Win rate alone is not enough
 

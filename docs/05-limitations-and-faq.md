@@ -4,7 +4,7 @@
 
 - **That any strategy makes money.** The trading rules are deliberately simple. They lose money on their own, and the meta-labelled versions are not statistically significant once you account for trying ten variants. The project tests the formulas, not a trading system.
 - **That the results hold everywhere.** The real-data test uses daily prices of four US equity funds over one train/test split. Other markets, faster data or other time periods could behave differently.
-- **That bets are independent.** They are not. The paper measures the effect with a design effect, which was stable here but might not be elsewhere.
+- **That bets are independent.** They are not. The paper measures the effect with a design effect. For each strategy it was stable from the training years to the test years, but the filter itself changed it for the mean-reversion rule, and it might behave differently elsewhere.
 - **That every proof is computer-checked.** Lean covers 31 results: the algebra, calculus and finite optimisation. The probability limit theorems and the continuous versions are proved by hand. See [04-the-lean-proofs.md](04-the-lean-proofs.md).
 
 ## Frequently asked questions

@@ -56,7 +56,7 @@ We built the full pipeline from the book and tested it on four exchange-traded f
 ![Predicted against realised Sharpe ratio](docs/images/pred_vs_realised.png)
 
 - **On a single fund, the formula predicts the real Sharpe ratio almost exactly.** The dots sit on the diagonal line: correlation 0.997, average error 0.025.
-- **Across all four funds together, it is too optimistic** (the hollow diamonds below the line). The four funds tend to move together, so their trades are not independent bets. We measured this effect on 2006–2017 and used it to correct the 2018–2026 prediction, which then came within 0.01 of the truth.
+- **Across all four funds together, it is too optimistic** (the hollow diamonds below the line). The four funds tend to move together, so their trades are not independent bets. We measured this effect on 2006–2017 and used it to correct the 2018–2026 prediction, which was then off by 0.008 on average (0.015 at most).
 - **The textbook formula that uses only the win rate overstated the Sharpe ratio by up to two times,** because in real data losses were a bit bigger than wins after trading costs.
 - **The statistical test called every real improvement correctly.**
 - **Honest caveat:** the "best threshold" rule was not *significantly* better than the plain 50% rule on this data, because the edge in daily fund data is small, which puts the two thresholds close together. None of the strategies tested is a proven money-maker: after correcting for the fact that ten variants were tried, the best result is not statistically significant. The project tests whether the formulas describe reality, and they do. It is not a trading system.
